@@ -290,7 +290,7 @@ private theorem s1_invMeasure_compact {μ : Measure ℝ} {a b : ℝ} (ha : 0 < a
   (hprob : IsProbabilityMeasure μ) (hμ : μ (Icc a b) = 1) :
   IsProbabilityMeasure (invMeasure μ) ∧ (invMeasure μ) (Icc b⁻¹ a⁻¹) = 1 := by
   have _ := hab; have p : IsProbabilityMeasure (invMeasure μ) :=
-    Measure.isProbabilityMeasure_map measurable_inv.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff measurable_inv.aemeasurable).mpr inferInstance
   refine ⟨p, le_antisymm prob_le_one ?_⟩
   rw [invMeasure, Measure.map_apply measurable_inv isClosed_Icc.measurableSet, ← hμ]
   exact measure_mono fun _ h => ⟨inv_anti₀ (ha.trans_le h.1) h.2, inv_anti₀ ha h.1⟩
@@ -366,7 +366,7 @@ private theorem s1_aAb (x : M) {p : ℝ} (hp : 0 < p) :
 private theorem s1_aMm {τ : M →ₗ[ℂ] ℂ} {T : M} {ν : Measure ℝ}
   (h : HasSpectralLaw τ T ν) : τ T = ↑(firstMoment ν) := by
   obtain ⟨⟨d, rfl⟩, c⟩ := h
-  simpa [firstMoment, cfc_id ℝ _ (IsSelfAdjoint.star_mul_self d)] using c id continuous_id
+  have hc := c id continuous_id; rwa [cfc_id ℝ _ (IsSelfAdjoint.star_mul_self d)] at hc
 private theorem s1_aA2 (x : M) :
   cfc (fun t : ℝ => t ^ (2 : ℝ)) (opAbs x) = posSq x :=
   (s1_aAb x two_pos).trans (by simpa [opRpow] using cfc_id' ℝ (posSq x) (.star_mul_self _))
@@ -1382,7 +1382,7 @@ theorem starFreeSeq_exists_for_measures (μ : ℕ → MeasureTheory.Measure ℝ)
   have cc : ∀ i, Continuous (j0 i) := fun _ => ((s1_clamp_cont ..).div_const _).subtype_mk _
   let ν : ℕ → Measure (Icc (0 : ℝ) 1) := fun i => (μ i).map (j0 i)
   have _ : ∀ i, IsProbabilityMeasure (ν i) := fun i =>
-    Measure.isProbabilityMeasure_map (cc i).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (cc i).aemeasurable).mpr inferInstance
   obtain ⟨M, _, τ, L, hf, ms, l1, ml, ll, τl, w0⟩ := s1_aRl ν
   let D : ℕ → C(Icc (0 : ℝ) 1, ℝ) := fun i => ⟨fun y => s1_clamp (a i) (b i) ((b i + 1) * y.1),
     (s1_clamp_cont ..).comp (by fun_prop)⟩
@@ -1525,7 +1525,7 @@ private theorem s1_cs {M : Measure ℝ} {a b c : ℝ} (f : 0 < a) (g : a ≤ b)
     ∀ u ∈ Ioo (0 : ℝ) 1, realSTransform (scaleMeasure c M) (-u) = c⁻¹ * realSTransform M (-u) := by
   have m := measurable_const_mul c
   have i : IsProbabilityMeasure (scaleMeasure c M) :=
-    Measure.isProbabilityMeasure_map m.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff m.aemeasurable).mpr inferInstance
   have q : scaleMeasure c M (Icc (c * a) (c * b)) = 1 := le_antisymm prob_le_one <| by
     rw [scaleMeasure, Measure.map_apply m measurableSet_Icc, ← s]
     exact measure_mono fun _ h => ⟨by nlinarith [h.1], by nlinarith [h.2]⟩
@@ -6135,7 +6135,7 @@ private theorem s3_r {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b) {μ : Measure ℝ
  (i : IsProbabilityMeasure μ) (c : μ (Icc a b) = 1) :
  IsProbabilityMeasure (invMeasure μ)∧invMeasure μ (Icc b⁻¹ a⁻¹)=1:=by
  let _:IsProbabilityMeasure μ:= i;have d:IsProbabilityMeasure (invMeasure μ):=
-  Measure.isProbabilityMeasure_map measurable_inv.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff measurable_inv.aemeasurable).mpr i
  let _:IsProbabilityMeasure (invMeasure μ):=d;refine⟨d,le_antisymm prob_le_one ?_⟩
  rw[invMeasure,Measure.map_apply measurable_inv measurableSet_Icc,←c]
  exact measure_mono fun _ e=>⟨inv_anti₀ (lt_of_lt_of_le ha e.1) e.2,inv_anti₀ ha e.1⟩
