@@ -1,0 +1,327 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2611-21667"
+  description: >-
+    Lean 4 formalization resolving in the affirmative Conjecture 5.5.4 (Section 5.9, Open Problem
+    (1)) and Section 5.9, Open Problem (2) of Andrej Novikov and Irina Nikolaeva (arXiv:2611.21667)
+    on fractional moment asymptotics and normalized Schatten p-contrasts of products of star-free
+    invertible operators in unital complex C*-algebras with a tracial state: unified all-order
+    Hadamard finite-part S-transform fractional-moment continuation, sharp O(N^(-2)) second-order
+    expansions for all s > 0 and p > 0, uniform non-identical cumulative-variance laws, four-way
+    summability dichotomy, and arbitrary divergent-variance asymptotics, plus reduced free product
+    C*-algebra realization, Lambert-W scaling density, all-s > 0 Mellin identity, and self-contained
+    spectral-edge and logarithmic operator contrast limits.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.OA"
+    - "math.PR"
+  msc2020:
+    - "46L10"
+    - "46L52"
+    - "46L54"
+    - "47A30"
+    - "47C15"
+    - "60B20"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: "Fractional Moment Asymptotics and Schatten Contrasts of Free Multiplicative Products"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    location: "paper/arxiv_2611_21667.pdf"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      Complete proof and exposition included in paper/arxiv_2611_21667.tex and
+      paper/arxiv_2611_21667.pdf with line-anchored correspondence to Arxiv261121667.lean.
+  - id: "arXiv:2611.21667"
+    type: "preprint"
+    title: >-
+      Michelson and Logarithmic Operator Contrasts: Spectral Geometry, Tracial Extensions, and
+      Random Products
+    authors:
+      - "Andrej Novikov"
+      - "Irina Nikolaeva"
+    location: "https://arxiv.org/abs/2611.21667"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      arXiv:2611.21667v1 (November 11, 2026), posing Conjecture 5.5.4 (Section 5.5, p. 55) and
+      Section 5.9, Open Problems (1) and (2) (p. 59), with the Section 5.8 numerical benchmark
+      (p. 59); Open Problems (3) and (4) of Section 5.9 remain outside the scope of this work.
+  - id: "https://doi.org/10.1007/978-3-642-39459-1_8"
+    type: "article"
+    title: "The law of large numbers for the free multiplicative convolution"
+    authors:
+      - "U. Haagerup"
+      - "S. Moller"
+    location: "https://doi.org/10.1007/978-3-642-39459-1_8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Operator Algebra and Dynamics, Springer Proceedings in Mathematics and Statistics, vol. 58,
+      Springer, Heidelberg, 2013, 157-186: sub-unit real-line S-transform fractional-moment
+      representation extended here across all positive non-integer bands via Hadamard finite parts.
+  - id: "https://doi.org/10.1090/fic/012/06"
+    type: "article"
+    title: "On Voiculescu's R- and S-transforms for free noncommuting random variables"
+    authors:
+      - "U. Haagerup"
+    location: "https://doi.org/10.1090/fic/012/06"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Free Probability Theory (Waterloo, ON, 1995), Fields Institute Communications, vol. 12,
+      American Mathematical Society, Providence, RI, 1997, 127-148: algebraic resolvent
+      factorization underlying real-line S-transform multiplicativity.
+  - id: "https://doi.org/10.4064/sm214-3-4"
+    type: "article"
+    title: "New limit theorems related to free multiplicative convolution"
+    authors:
+      - "N. Sakuma"
+      - "H. Yoshida"
+    location: "https://doi.org/10.4064/sm214-3-4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studia Mathematica 214 (2013), no. 3, 251-264: Lambert-W free additive-multiplicative scaling
+      limit connected to the continuous limit density rho_infty on (0, e).
+  - id: "https://doi.org/10.1090/crmm/001"
+    type: "book"
+    title: "Free Random Variables"
+    authors:
+      - "D. V. Voiculescu"
+      - "K. J. Dykema"
+      - "A. Nica"
+    location: "https://doi.org/10.1090/crmm/001"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      CRM Monograph Series, vol. 1, American Mathematical Society, Providence, RI, 1992:
+      foundational theory of free independence, reduced free products, and the S-transform.
+
+status:
+  scope: >-
+    Complete axiom-free affirmative resolution of Conjecture 5.5.4 (Section 5.9, Open Problem (1))
+    and Section 5.9, Open Problem (2) of Andrej Novikov and Irina Nikolaeva (arXiv:2611.21667),
+    including reduced free product C*-algebra realization with faithful tracial state, Haagerup
+    resolvent proof of real-line S-transform multiplicativity and reciprocal duality, global
+    covariance monotonicity and uniform variance-scaled third-order holomorphic jet of
+    log(m S_mu(-w)), unified all-order Hadamard finite-part S-transform moment identity and
+    Cauchy-Lagrange integer moment formula, sharp O(N^(-2)) second-order expansions of
+    ln tau(Y_N^s), ln tau((Y_N')^s), and C_p(A_N) for all s > 0 and p > 0, exact rational
+    parameters of the Section 5.8 uniform benchmark, uniform non-identical cumulative-variance law,
+    four-way bounded-defect summability dichotomy, and O(V_N^(-1)) divergent-variance asymptotics,
+    and full Lambert-W scaling density, all-s > 0 Mellin identity, tilted weak and vague
+    convergence, spectral-edge limit ||Y_N|| / (v N) -> e, and OLC(A_N) asymptotics. Open Problems
+    (3) and (4) of Section 5.9 of arXiv:2611.21667 remain open and outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from Conjecture 5.5.4 and Section 5.9, Open Problems (1) and (2) of
+        arXiv:2611.21667 by Andrej Novikov and Irina Nikolaeva; formalized from first principles on
+        top of Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order and
+        Mathlib.Analysis.SpecialFunctions.Gamma.Beta without sorry, decide tactic, native_decide,
+        heartbeat overrides, or custom axioms, and audited independently.
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Arxiv261121667.lean and prepared
+    paper/arxiv_2611_21667.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently verified on Lean v4.35.0-rc2 with warningAsError, full Mathlib standard linter
+    set, leanchecker external kernel replay, and official comparator check against standalone
+    Challenge.lean; all 21 exported theorems depend exclusively on propext, Classical.choice, and
+    Quot.sound.
+
+fidelity:
+  divergences: >-
+    None: IsTracialState, IsFaithfulTracialState, IsStarFreeSeq, and HasSpectralLaw formalize
+    general unital complex C*-algebras with a tracial state, Voiculescu star-freeness of the
+    generated unital C*-subalgebras, and continuous-functional-calculus spectral distributions
+    (with unconditional non-vacuity proved in starFreeSeq_exists_for_measures), while revProd,
+    normPosSq, normInvPosSq, genNormPosSq, genNormInvPosSq, schattenContrast, logOpContrast, and
+    freeContrastConst match the exact definitions of Section 5.5 and Section 5.9 of
+    arXiv:2611.21667 for all real s > 0 and p > 0.
+
+alignment:
+  definitions:
+    - source: "Section 1.1 (Tracial state on a unital complex C*-algebra)"
+      lean: "Arxiv261121667.IsTracialState"
+      module: "Arxiv261121667"
+      note: "Unital positive tracial linear functional tau : M ->_l[C] C."
+    - source: "Section 1.1 (Voiculescu star-freeness of an operator sequence)"
+      lean: "Arxiv261121667.IsStarFreeSeq"
+      module: "Arxiv261121667"
+      note: "Vanishing of tau on centered alternating products from generated C*-subalgebras."
+    - source: "Section 2.1 (Continuous-functional-calculus spectral distribution)"
+      lean: "Arxiv261121667.HasSpectralLaw"
+      module: "Arxiv261121667"
+      note: "Positivity T = b^* b and tau(cfc f T) = int f dmu for all continuous f : R -> R."
+    - source: "Equation (1.11) (Second logarithmic S-transform coefficient gamma_2(mu))"
+      lean: "Arxiv261121667.secondSCoeff"
+      module: "Arxiv261121667"
+      note: "(3 / 2) * v^2 - int (x / m - 1)^3 dmu(x)."
+    - source: "Equation (1.12) (Fractional-moment 1/N subleading coefficient c_1(s; mu))"
+      lean: "Arxiv261121667.momentSubleading"
+      module: "Arxiv261121667"
+      note: "(s - 1) * (1 / v + (2 - s) * gamma_2(mu) / (v^2 * s))."
+    - source: "Equation (1.2) (Normalized Schatten p-contrast C_p(A))"
+      lean: "Arxiv261121667.schattenContrast"
+      module: "Arxiv261121667"
+      note: "(1 / (2 * p)) * ln (tau(|A|^p) * tau(|A^(-1)|^p)) for invertible A and p > 0."
+    - source: "Equation (1.1) (Operator logarithmic contrast OLC(A))"
+      lean: "Arxiv261121667.logOpContrast"
+      module: "Arxiv261121667"
+      note: "(1 / 2) * ln (||A|| * ||A^(-1)||) for invertible A."
+    - source: "Equation (1.9) (Free Schatten contrast constant kappa_p)"
+      lean: "Arxiv261121667.freeContrastConst"
+      module: "Arxiv261121667"
+      note: "(1 / (2 * p)) * ((p / 2 - 1) * ln(v * v' * p^2 / 4) - 2 * ln Gamma(1 + p / 2))."
+    - source: "Equation (2.3) (Real-line Voiculescu S-transform and regularized kernel)"
+      lean: "Arxiv261121667.realSTransform"
+      module: "Arxiv261121667"
+      note: "Real Voiculescu S-transform on (-1, 0) via inverse of negPsi (with sKernel)."
+    - source: "Equation (1.24) (Lambert-W scaling density rho_infty on (0, e))"
+      lean: "Arxiv261121667.lambertDensity"
+      module: "Arxiv261121667"
+      note: "Density theta(x) / (pi * x) on (0, e) inverting lambertParam."
+  statements:
+    - source: "Proposition 2.1 (Continuity of tracial states and reciprocal spectral laws)"
+      lean: "Arxiv261121667.tracialState_continuous_and_spectralLaw"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Automatic continuity of tau, power evaluation, law mu^(-1) of |X^(-1)|^2, and C_2(X)."
+    - source: "Proposition 2.2 (Exact multiplicativity and additivity of C_2)"
+      lean: "Arxiv261121667.schattenContrast_two_additive"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Exact product formulas for quadratic moments and additivity of C_2 along star-free A_N."
+    - source: "Theorem 2.3 (Reduced free product C*-algebra realization)"
+      lean: "Arxiv261121667.starFreeSeq_exists_for_measures"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Constructs (M, tau, X) with faithful tau realizing any sequence of compact laws on (0, infty)."
+    - source: "Proposition 2.4 (Voiculescu transform inversion, duality, and holomorphic germ)"
+      lean: "Arxiv261121667.negPsi_strictAnti_bijOn_and_duality"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Bijectivity of negPsi, boundary limits, S_{mu^(-1)}(-u) = S_mu(u - 1)^(-1), and S-kernel germ."
+    - source: "Theorem 2.5 (Haagerup resolvent identity and real S-transform multiplicativity)"
+      lean: "Arxiv261121667.haagerup_resolvent_factorization_and_sTransform_mul"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Algebraic Haagerup factorization and S_{T_0^(1/2) T_1 T_0^(1/2)}(-u) = S_{mu_0}(-u) S_{mu_1}(-u)."
+    - source: "Corollary 2.6 (Product spectral laws, S-transform product, and norm edges)"
+      lean: "Arxiv261121667.starFreeProd_spectralLaw_and_sTransform"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Unit-mean spectral laws and S-transform factorization for Y_N and Y_N', plus norm-edge bounds."
+    - source: "Theorem 1.2 (Global covariance sandwich and variance-scaled holomorphic jet)"
+      lean: "Arxiv261121667.log_realSTransform_covariance_and_holomorphic"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Uniform derivative bounds on (0, 1), variance comparability, and third-order jet of log(m S_mu)."
+    - source: "Theorem 1.1(1) (Sub-unit real S-transform fractional-moment identity)"
+      lean: "Arxiv261121667.fractionalMoment_sub_one_sTransform"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Exact integral formula for int y^s dnu(y) in terms of S_nu(-u) for all s in (0, 1)."
+    - source: "Theorem 1.1(1) (Unified all-order Hadamard finite-part S-transform formula)"
+      lean: "Arxiv261121667.fractionalMoment_hadamard_sTransform"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Continues the real S-transform fractional-moment formula across every band s in (k, k + 1)."
+    - source: "Theorem 1.1(2) (Cauchy-Lagrange integer moment formula and circle bound)"
+      lean: "Arxiv261121667.integerMoment_lagrange_and_cauchy_bound"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Lagrange inversion formula and global circle-integral upper bound for all integer moments k >= 1."
+    - source: "Proposition 3.1 (Hadamard exponential Gamma evaluation and Raney Beta identity)"
+      lean: "Arxiv261121667.hadamard_exp_gamma_and_raney"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Evaluates Hadamard finite-part integrals of r^m exp(-r) for s in (k, k + 1) and Raney moments."
+    - source: "Theorem 1.3(1) (Sharp O(N^(-2)) second-order fractional-moment asymptotic)"
+      lean: "Arxiv261121667.freeMultPow_moment_second_order"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Proves ln tau(Y_N^s) = (s - 1) ln(v s N) - ln Gamma(s + 1) + c_1 / N + O(N^(-2)) for all s > 0."
+    - source: "Theorem 1.3(2) (Sharp O(N^(-2)) second-order Schatten p-contrast asymptotic)"
+      lean: "Arxiv261121667.schattenContrast_free_second_order"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Proves C_p(A_N) = N C_2(X_0) + (1/2 - 1/p) ln N + kappa_p + beta_p / N + O(N^(-2)) for all p > 0."
+    - source: "Theorem 1.3 (Resolution of Conjecture 5.5.4 and Section 5.9, Open Problem (1))"
+      lean: "Arxiv261121667.novikov_nikolaeva_conjecture_5_5_4"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Unconditional affirmative proof of Conjecture 5.5.4 of arXiv:2611.21667 for all s > 0 and p > 0."
+    - source: "Proposition 4.1 (Special values and limits of kappa_p and uniform benchmark)"
+      lean: "Arxiv261121667.freeContrastConst_special_and_limits"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Proves kappa_2 = 0, p -> infty and p -> 0+ limits, and (m, v, gamma_2) for D ~ Unif[1, 3]."
+    - source: "Theorem 1.4(1) (Uniform non-identical fractional-moment cumulative-variance law)"
+      lean: "Arxiv261121667.nonIdentical_moment_variance_law"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Proves |ln tau(Y_N^s) - (s - 1) ln(1 + V_N)| <= K uniformly for all N >= 1 and laws on [a, b]."
+    - source: "Theorem 1.4(1) (Resolution of Section 5.9, Open Problem (2))"
+      lean: "Arxiv261121667.open_problem_5_9_2_nonIdentical_contrast"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Proves the O(1) variance formula and |C_p(A_N) - sum_{i<N} C_2(X_i)| <= |1/2 - 1/p| ln N + K."
+    - source: "Theorem 1.4(2) (Four-way bounded-defect summability dichotomy)"
+      lean: "Arxiv261121667.nonIdentical_bounded_defect_iff_summable"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "For p != 2, equates bounded defect, sum v_i < infty, sum C_2(X_i) < infty, and bounded C_p(A_N)."
+    - source: "Theorem 1.4(3) (Sharp O(V_N^(-1)) asymptotics for divergent cumulative variance)"
+      lean: "Arxiv261121667.nonIdentical_divergent_variance_asymptotics"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Sharp moment and Schatten p-contrast asymptotics whenever V_N = sum_{i<N} v_i -> infinity."
+    - source: "Theorem 1.5(1) (Lambert-W density edge asymptotics and all-s > 0 Mellin identity)"
+      lean: "Arxiv261121667.lambertDensity_properties_and_mellin"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Parametrization, edge limits, and int_0^e x^s rho_infty(x) dx = s^(s - 1) / Gamma(s + 1)."
+    - source: "Theorem 1.5(2) (Tilted weak, vague, spectral-edge, and OLC asymptotics)"
+      lean: "Arxiv261121667.freeMultPow_vague_convergence_and_spectral_edge"
+      module: "Arxiv261121667"
+      status: "proved"
+      note: "Tilted weak and vague convergence to rho_infty, ||Y_N|| / (v N) -> e, and OLC(A_N) limit."

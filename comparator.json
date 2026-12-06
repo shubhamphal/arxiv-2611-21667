@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261121667.tracialState_continuous_and_spectralLaw",
+    "Arxiv261121667.schattenContrast_two_additive",
+    "Arxiv261121667.starFreeSeq_exists_for_measures",
+    "Arxiv261121667.negPsi_strictAnti_bijOn_and_duality",
+    "Arxiv261121667.haagerup_resolvent_factorization_and_sTransform_mul",
+    "Arxiv261121667.starFreeProd_spectralLaw_and_sTransform",
+    "Arxiv261121667.log_realSTransform_covariance_and_holomorphic",
+    "Arxiv261121667.fractionalMoment_sub_one_sTransform",
+    "Arxiv261121667.fractionalMoment_hadamard_sTransform",
+    "Arxiv261121667.integerMoment_lagrange_and_cauchy_bound",
+    "Arxiv261121667.hadamard_exp_gamma_and_raney",
+    "Arxiv261121667.freeMultPow_moment_second_order",
+    "Arxiv261121667.schattenContrast_free_second_order",
+    "Arxiv261121667.novikov_nikolaeva_conjecture_5_5_4",
+    "Arxiv261121667.freeContrastConst_special_and_limits",
+    "Arxiv261121667.nonIdentical_moment_variance_law",
+    "Arxiv261121667.open_problem_5_9_2_nonIdentical_contrast",
+    "Arxiv261121667.nonIdentical_bounded_defect_iff_summable",
+    "Arxiv261121667.nonIdentical_divergent_variance_asymptotics",
+    "Arxiv261121667.lambertDensity_properties_and_mellin",
+    "Arxiv261121667.freeMultPow_vague_convergence_and_spectral_edge"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

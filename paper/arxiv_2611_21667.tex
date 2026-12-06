@@ -1,0 +1,1060 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Fractional Moments and Schatten Contrasts of Free Products]{Fractional Moment Asymptotics and Schatten Contrasts\\ of Free Multiplicative Products}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 46L54, 47C15; Secondary 46L10, 46L52, 47A30, 60B20.}
+\keywords{Free multiplicative convolution, Voiculescu S-transform, Schatten p-contrast, logarithmic operator contrast, Hadamard finite-part integral, Lambert W function}
+
+\begin{document}
+
+\begin{abstract}
+This paper resolves in the affirmative Conjecture 5.5.4 (equivalently Section 5.9, Open Problem (1)) and Section 5.9, Open Problem (2) of Andrej Novikov and Irina Nikolaeva on fractional moments of free multiplicative convolution powers and the asymptotic growth of Schatten $p$-contrasts of products of star-free invertible operators in unital complex $C^*$-algebras equipped with a tracial state. Given a non-Dirac compactly supported Borel probability measure $\mu$ on $(0, \infty)$ with first moment $m = \int x\,d\mu(x)$, reciprocal first moment $m' = \int x^{-1}\,d\mu(x)$, normalized variance $v = \mathrm{Var}(\mu) / m^2$, normalized reciprocal variance $v' = \mathrm{Var}(\mu^{-1}) / (m')^2$, and second logarithmic Voiculescu $S$-transform coefficient $\gamma_2(\mu) = (3 / 2) v^2 - \int (x / m - 1)^3\,d\mu(x)$, let $(X_i)_{i \ge 0}$ be star-free invertible elements with identical positive-square law $\mu$, and set $A_N = X_{N-1} \dots X_0$, $Y_N = m^{-N} A_N^* A_N$, and $Y_N' = (m')^{-N} (A_N^{-1})^* A_N^{-1}$. Combining an elementary Haagerup resolvent proof of real-line $S$-transform multiplicativity, a unified all-order Hadamard finite-part continuation of the real $S$-transform fractional-moment formula across every non-integer band $s \in (k, k + 1)$ ($k \ge 0$), Cauchy--Lagrange inversion at positive integer exponents, and a global quantitative covariance inequality controlling the logarithmic derivative of $S_\mu(-u)$ on $(0, 1)$ yields the sharp second-order expansion $\ln \tau(Y_N^s) = (s - 1) \ln(v s N) - \ln \Gamma(s + 1) + c_1(s; \mu) / N + O_{\mu, s}(N^{-2})$ uniformly for every real $s > 0$, where $c_1(s; \mu) = (s - 1) (v^{-1} + (2 - s) \gamma_2(\mu) / (v^2 s))$, together with the parallel expansion for $Y_N'$. Consequently, for every real $p > 0$, the normalized Schatten $p$-contrast $C_p(A_N) = (2 p)^{-1} \ln(\tau(|A_N|^p) \tau(|A_N^{-1}|^p))$ satisfies $C_p(A_N) = N C_2(X_0) + (1 / 2 - 1 / p) \ln N + \kappa_p + \beta_p(\mu) / N + O_{\mu, p}(N^{-2})$ with explicit constants $\kappa_p$ and $\beta_p(\mu)$. For general non-identically distributed star-free invertible factors with positive-square laws supported in a fixed compact interval $[a, b] \subset (0, \infty)$ and cumulative normalized variances $V_N = \sum_{i < N} v_i$ and $V_N' = \sum_{i < N} v_i'$, the analysis establishes the uniform non-asymptotic law $C_p(A_N) - \sum_{i < N} C_2(X_i) = ((p - 2) / (4 p)) \ln((1 + V_N)(1 + V_N')) + O_{a, b, p}(1)$ (hence $|C_p(A_N) - \sum_{i < N} C_2(X_i)| \le |1 / 2 - 1 / p| \ln N + O_{a, b, p}(1)$ for all $N \ge 1$), characterizes boundedness of the additive defect for $p \neq 2$ by the summability $\sum_i v_i < \infty$ (equivalently $\sum_i C_2(X_i) < \infty$, equivalently boundedness of $C_p(A_N)$), and derives sharp $O(V_N^{-1})$ asymptotics whenever $V_N \to \infty$, including sublinear growth regimes. Finally, the paper establishes tilted weak and untilted vague convergence of the rescaled spectral measures to the explicit Lambert-$W$ density $\rho_\infty(x) = \theta(x) / (\pi x)$ on $(0, e)$, evaluates its Mellin transform $\int_0^e x^s \rho_\infty(x)\,dx = s^{s - 1} / \Gamma(s + 1)$ for all $s > 0$, establishes two-term zero-edge and square-root upper-edge asymptotics, and gives a self-contained proof that $\|Y_N\| / (v N) \to e$ and that the logarithmic operator contrast approaches $N C_2(X_0) + (1 / 2) \ln N + 1 / 2 + (1 / 4) \ln(v v')$ under any faithful tracial state.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Problem Statement, Attribution, and Related Literature}
+
+Let $(M, \tau)$ be a unital complex $C^*$-algebra equipped with a tracial state $\tau : M \to \mathbb{C}$, that is, a linear functional satisfying $\tau(1) = 1$, $\tau(a^* a) \in [0, \infty)$ for all $a \in M$, and $\tau(a b) = \tau(b a)$ for all $a, b \in M$ (called \emph{faithful} when $\tau(a^* a) = 0$ implies $a = 0$). For every invertible element $A \in M^\times$, setting $|A| = (A^* A)^{1/2}$ via continuous functional calculus, the \emph{operator logarithmic contrast} and the one-parameter family of normalized \emph{Schatten $p$-contrasts} ($p \in (0, \infty)$) studied by Andrej Novikov and Irina Nikolaeva~\cite{NN26} (building on earlier work of Abed, Nikolaeva, and Novikov~\cite{ANN24} on operator extensions of the classical Michelson contrast) are defined by
+
+\begin{equation}\label{eq:1}
+\mathrm{OLC}(A) = \frac{1}{2} \ln\bigl(\|A\|\,\|A^{-1}\|\bigr) = \frac{1}{2} \ln \kappa(A),
+\end{equation}
+
+where $\kappa(A) = \|A\|\,\|A^{-1}\|$ is the spectral condition number of $A$, and
+
+\begin{equation}\label{eq:2}
+C_p(A) = \frac{1}{2 p} \ln\Bigl(\tau\bigl(|A|^p\bigr)\,\tau\bigl(|A^{-1}|^p\bigr)\Bigr) \qquad (p > 0).
+\end{equation}
+
+By functional calculus, $|A|^p = (A^* A)^{p/2}$ and $|A^{-1}|^p = ((A^{-1})^* A^{-1})^{p/2}$, while Cauchy--Schwarz yields $C_p(A) \ge 0$ with $C_p(A) = 0$ (for faithful $\tau$) if and only if $A$ is a positive scalar multiple of a unitary element; moreover, $p \mapsto C_p(A)$ increases monotonically with $\lim_{p \to \infty} C_p(A) = \mathrm{OLC}(A)$ for faithful $\tau$.
+
+In Chapter 5 of~\cite{NN26}, Andrej Novikov and Irina Nikolaeva investigate the growth of $\mathrm{OLC}(A_N)$ and $C_p(A_N)$ along random and noncommutative operator products
+
+\begin{equation}\label{eq:3}
+A_N = X_{N-1} X_{N-2} \dots X_0 \qquad (N \ge 1).
+\end{equation}
+
+In Section 5.5 of~\cite{NN26} (pp. 53--55), the factors $(X_i)_{i \ge 0}$ are assumed to be invertible and $*$-free in the sense of Voiculescu~\cite{VDN92} (that is, the unital $C^*$-subalgebras $C^*(X_i) \subset M$ are freely independent with respect to $\tau$). Even without identical distribution, Proposition~5.5.1 of~\cite{NN26} (p. 53) shows that the quadratic contrast $C_2$ is exactly additive: $C_2(A_N) = \sum_{i=0}^{N-1} C_2(X_i)$, with linear slope $C_2(X_0) = (1 / 4) \ln(m m')$ when the positive squares $X_i^* X_i$ share a common compactly supported Borel probability law $\mu$ on $(0, \infty)$ having moments and normalized variances
+
+\begin{equation}\label{eq:4}
+m = \int_{(0, \infty)} x\,d\mu(x), \qquad m' = \int_{(0, \infty)} x^{-1}\,d\mu(x),
+\end{equation}
+
+\begin{equation}\label{eq:5}
+v = \frac{\mathrm{Var}(\mu)}{m^2} = \frac{1}{m^2} \int_{(0, \infty)} (x - m)^2\,d\mu(x), \qquad
+v' = \frac{\mathrm{Var}(\mu^{-1})}{(m')^2} = \frac{1}{(m')^2} \int_{(0, \infty)} (y - m')^2\,d\mu^{-1}(y),
+\end{equation}
+
+where $\mu^{-1}$ is the pushforward of $\mu$ under $x \mapsto x^{-1}$ (the common spectral law of $(X_i^{-1})^* X_i^{-1}$). In stark contrast to commutative or finite-dimensional matrix products with distinct Lyapunov exponents, where each $C_p(A_N) / N$ depends on $p$ through the moment-generating function of the multiplicative cocycle, $*$-freeness collapses every linear slope $C_p(A_N) / N$ to the single quadratic contrast $C_2(X_0)$ (compare Kargin's collapse of free Lyapunov exponents~\cite{Kar07,Kar08a}), shifting the entire $p$-dependence into a universal logarithmic subleading correction $(1 / 2 - 1 / p) \ln N$ and an $O(1)$ constant governed by the mean-normalized positive squares
+
+\begin{equation}\label{eq:6}
+Y_N = m^{-N} A_N^* A_N, \qquad Y_N' = (m')^{-N} (A_N^{-1})^* A_N^{-1},
+\end{equation}
+
+whose spectral laws with respect to $\tau$ are the $N$-fold Voiculescu free multiplicative convolution powers $\mu_1^{\boxtimes N}$ and $(\mu^{-1})_1^{\boxtimes N}$ of the unit-mean dilations $\mu_1 = D_{1/m}(\mu)$ and $(\mu^{-1})_1 = D_{1/m'}(\mu^{-1})$.
+
+In Theorem~5.5.2 of~\cite{NN26} (pp. 53--55; see also Remark 5.5.3 on p. 55), Andrej Novikov and Irina Nikolaeva proved three partial results for non-Dirac compactly supported $\mu$ on $(0, \infty)$: (i) using the spectral-edge theorems of Kargin~\cite{Kar07,Kar08b} and Deng and Zhong~\cite{DZ19}, $\mathrm{OLC}(A_N) = N C_2(X_0) + (1 / 2) \ln N + 1 / 2 + (1 / 4) \ln(v v') + o(1)$; (ii) for every even integer $p = 2 k$ ($k \in \mathbb{N}$), Lagrange inversion of the complex $S$-transform (as in Arizmendi and Vargas~\cite{AV12}) gives $\tau(Y_N^k) = (k^{k - 1} / k!) (v N)^{k - 1} (1 + O(N^{-1}))$ and hence $C_{2 k}(A_N) = N C_2(X_0) + (1 / 2 - 1 / (2 k)) \ln N + \kappa_{2 k} + O(N^{-1})$, while interpolation yields $C_p(A_N) = N C_2(X_0) + (1 / 2 - 1 / p) \ln N + O(1)$ for general non-even $p \ge 2$ without identifying the constant term; and (iii) for $0 < p < 2$, interpolation between $p = 2$ and $p > 2$ gives only the two-sided inequality $N C_2(X_0) + (1 / 2 - 1 / p) \ln N - O(1) \le C_p(A_N) \le N C_2(X_0)$, leaving even the negative logarithmic slope $(1 / 2 - 1 / p) \ln N$ open. To close both gaps simultaneously, Andrej Novikov and Irina Nikolaeva stated Conjecture 5.5.4 (\cite{NN26}, p. 55), supported by numerical computations at $N = 1024$ for $X = U D$ with $D \sim \mathrm{Unif}[1, 3]$ in Section 5.8 (\cite{NN26}, p. 59), and highlighted it alongside the non-identically distributed extension as the first two open problems of Section 5.9 (\cite{NN26}, p. 59):
+
+\begin{enumerate}
+\item \emph{Fractional moments of $\mu^{\boxtimes N}$ and exact Schatten $p$-contrast asymptotics} (\cite{NN26}, Conjecture 5.5.4, p. 55, and Section 5.9, Open Problem (1), p. 59). For any non-Dirac compactly supported Borel probability measure $\mu$ on $(0, \infty)$, prove that for every real $s > 0$,
+
+\begin{equation}\label{eq:7}
+\ln \tau(Y_N^s) = (s - 1) \ln(v s N) - \ln \Gamma(s + 1) + o(1),
+\end{equation}
+
+together with the identical asymptotic for $Y_N'$ with $v'$ in place of $v$, and deduce that for every real $p \in (0, \infty)$,
+
+\begin{equation}\label{eq:8}
+C_p(A_N) = N C_2(X_0) + \Bigl(\frac{1}{2} - \frac{1}{p}\Bigr) \ln N + \kappa_p + o(1),
+\end{equation}
+
+where the free Schatten contrast constant is
+
+\begin{equation}\label{eq:9}
+\kappa_p = \frac{1}{2 p} \Bigl[\Bigl(\frac{p}{2} - 1\Bigr) \ln\Bigl(\frac{v v' p^2}{4}\Bigr) - 2 \ln \Gamma\Bigl(1 + \frac{p}{2}\Bigr)\Bigr].
+\end{equation}
+
+\item \emph{Non-identically distributed $*$-free products} (\cite{NN26}, Section 5.9, Open Problem (2), p. 59). When the invertible $*$-free factors $(X_i)_{i \ge 0}$ are no longer identically distributed, the quadratic contrast $C_2$ remains additive while the factor distributions vary; under uniform positive-square spectral bounds $0 < a \le X_i^* X_i \le b < \infty$, determine whether $C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i) = O(\ln N)$ for every $p > 0$.
+\end{enumerate}
+
+Two further questions listed in Section 5.9 of~\cite{NN26} (p. 59) remain open and lie outside the scope of the present paper: Open Problem (3), which asks about existence and coincidence of the linear slopes $\lim_{N \to \infty} C_p(A_N) / N$ for non-free, non-tensor-independent stationary ergodic products in type $\mathrm{II}_1$ factors, and Open Problem (4), which asks for the joint $(n, N)$ fluctuation regime of Haar-rotated $n \times n$ matrix products interpolating between fixed-dimension Gaussian $\sqrt{N}$ fluctuations and the deterministic $(1 / 2) \ln N$ free limit.
+
+The analytic behavior of free multiplicative convolution powers connects several classical strands of free probability theory. Voiculescu introduced the multiplicative convolution $\boxtimes$ and its linearizing $S$-transform $S_{\mu \boxtimes \nu}(w) = S_\mu(w) S_\nu(w)$ for bounded positive free variables~\cite{VDN92} (see also Nica and Speicher~\cite{NS06}, Lecture 18, for the non-crossing partition formalism, Bercovici and Voiculescu~\cite{BV93} for unbounded measures, Bercovici and Pata~\cite{BP99} and Bercovici and Wang~\cite{BW08} for multiplicative infinitely divisible and stable limit laws, and Dykema and Haagerup~\cite{DH04} for moments of products of free circular elements). Haagerup~\cite{Haa97} discovered an elementary Banach-algebraic resolvent factorization proving $S$-transform multiplicativity without combinatorial machinery. At fixed large $N$, Sakuma and Yoshida~\cite{SY13} studied the additive-multiplicative scaling limit $\lim_{N \to \infty} (D_{1/(v N)}(\mu_1^{\boxtimes N}))^{\boxplus N}$ and identified its free cumulant transform with $-v^{-1} W_0(-v z)$, where $W_0$ is the principal branch of the Lambert $W$ function, while Penson, M\l otkowski, and \.Zyczkowski~\cite{PMZ13} identified the exact Beta moments $\Gamma((N + 1) s + 1) / (\Gamma(s + 1) \Gamma(N s + 2))$ in the special Raney and free Bessel case where $S_{\mu_1}(w) = (1 + w)^{-1}$ (the unit Marchenko--Pastur law). Meanwhile, in the proof of the free multiplicative law of large numbers for $(\mu^{\boxtimes N})^{1/N}$, Haagerup and M\"oller (\cite{HM13}, Section 4, Lemma 10) proved the real-line $S$-transform fractional-moment representation
+
+\begin{equation}\label{eq:10}
+\int_{(0, \infty)} y^s\,d\nu(y) = \frac{\sin(\pi s)}{\pi s} \int_0^1 \Bigl(\frac{1 - u}{u}\Bigr)^s S_\nu(-u)^{-s}\,du \qquad (0 < s < 1).
+\end{equation}
+
+Note the two distinct analytic obstructions explaining why neither weak convergence at the upper edge $y \asymp v N$ nor formula \eqref{eq:10} alone resolves \eqref{eq:7} for all $s > 0$:
+
+\begin{itemize}
+\item In the sub-unit regime $0 < s < 1$, $\tau(Y_N^s) \asymp (v N)^{s - 1} \to 0$ is sensitive to the entire bulk and small-spectrum tail of $\mu_1^{\boxtimes N}$: the tilted measures $d\sigma_N(x) = v N x\,d\mu_1^{\boxtimes N}(v N x)$ are tight probability measures converging weakly to $x \rho_\infty(x)\,dx = (\theta(x) / \pi)\,dx$ on $(0, e)$, for which the test function $x^{s - 1}$ is \emph{singular} at $x = 0$, whereas the untilted rescaled measures $v N\,d\mu_1^{\boxtimes N}(v N x)$ have total mass $v N \to \infty$ concentrating near $x = 0$ because $\int_0^e \rho_\infty(x)\,dx = \infty$. Controlling $\int_\delta^1 ((1 - u) / u)^s S_{\mu_1}(-u)^{-N s}\,du$ globally on $(0, 1)$, and uniformly across non-identical factors with arbitrarily small variances $v_i$, requires a non-degenerate global lower bound on $S_{\mu_1}(-u)$ for all $u \in (0, 1)$.
+\item In the super-unit non-integer regime $s > 1$, $s \notin \mathbb{N}$, the integral in \eqref{eq:10} diverges at $u = 0$ because $u^{-s}$ is non-integrable while $((1 - u) S_\nu(-u)^{-1})^s \to m^s > 0$. Extending the Laplace-method analysis of \eqref{eq:10} across every integer wall $k = \lfloor s \rfloor \ge 1$ with sharp $1 / N$ subleading coefficients and $O(N^{-2})$ remainders requires an exact all-order Hadamard finite-part regularization of \eqref{eq:10}, paired with an exact finite-part evaluation of the exponential moments $r^q e^{-r}$ and uniform variance-scaled holomorphic control of $\ln S_{\mu_1}(-w)$ near $w = 0$.
+\end{itemize}
+\subsection{Summary of Main Results}
+
+Define the regularized real $S$-transform kernel $h_\nu : [0, 1) \to (0, \infty)$ of a compactly supported Borel probability measure $\nu$ on $(0, \infty)$ by $h_\nu(0) = m(\nu)$ and $h_\nu(u) = (1 - u) / S_\nu(-u)$ for $u \in (0, 1)$, and define the second logarithmic $S$-transform coefficient, moment subleading coefficient, and contrast subleading coefficient by
+
+\begin{equation}\label{eq:11}
+\gamma_2(\mu) = \frac{3}{2} v^2 - \int_{(0, \infty)} \Bigl(\frac{x}{m} - 1\Bigr)^3 d\mu(x),
+\end{equation}
+
+\begin{equation}\label{eq:12}
+c_1(s; \mu) = (s - 1)\Bigl(\frac{1}{v} + \frac{(2 - s)\,\gamma_2(\mu)}{v^2 s}\Bigr), \qquad
+\beta_p(\mu) = \frac{c_1(p / 2; \mu) + c_1(p / 2; \mu^{-1})}{2 p}.
+\end{equation}
+
+Our first main analytic result extends \eqref{eq:10} past every positive integer threshold by Hadamard finite-part subtraction and pairs it with Cauchy--Lagrange inversion at integer exponents.
+
+\begin{theorem}[Unified All-Order Hadamard Finite-Part $S$-Transform Moment Formula]\label{thm:1.1}
+Let $\nu$ be a compactly supported Borel probability measure on $(0, \infty)$.
+\begin{enumerate}
+\item For every integer $k \ge 0$, every real $s \in (k, k + 1)$, and every sequence $(c_j)_{j=0}^{k-1}$ of real numbers satisfying $|h_\nu(u)^s - \sum_{j=0}^{k-1} c_j u^j| \le C u^k$ for all $u \in (0, \delta)$ (for some $\delta \in (0, 1 / 2]$ and $C \ge 0$), the function $u \mapsto u^{-s} (h_\nu(u)^s - \sum_{j=0}^{k-1} c_j u^j)$ is Lebesgue integrable on $(0, 1)$ and
+\begin{equation}\label{eq:13}
+\int_{(0, \infty)} y^s\,d\nu(y) = \frac{\sin(\pi s)}{\pi s} \left[\int_0^1 u^{-s}\Bigl(h_\nu(u)^s - \sum_{j=0}^{k-1} c_j u^j\Bigr)\,du + \sum_{j=0}^{k-1} \frac{c_j}{j + 1 - s}\right].
+\end{equation}
+When $k = 0$ ($0 < s < 1$), the empty sums vanish and \eqref{eq:13} reduces to \eqref{eq:10}.
+\item If $H : B(0, \delta) \to \mathbb{C}$ is holomorphic on an open disk of radius $\delta > 0$ and satisfies $H(u) = h_\nu(u)$ for all $u \in (0, \min(\delta, 1))$, then for every integer $k \ge 1$,
+\begin{equation}\label{eq:14}
+\int_{(0, \infty)} y^k\,d\nu(y) = \frac{(-1)^{k - 1}}{k\,(k - 1)!}\,\mathrm{Re}\left.\frac{d^{k - 1}}{dw^{k - 1}}\bigl(H(w)^k\bigr)\right|_{w = 0},
+\end{equation}
+and for every $r \in (0, \delta)$ and $M \ge 0$ with $\sup_{|w| = r} |H(w)| \le M$, one has $\int_{(0, \infty)} y^k\,d\nu(y) \le (r / k) (M / r)^k$.
+\end{enumerate}
+\end{theorem}
+
+Our second analytic ingredient is a global quantitative covariance bound for $\ln(m S_\mu(-u))$ across $(0, 1)$ together with a uniform variance-scaled third-order holomorphic expansion near the origin.
+
+\begin{theorem}[Global Covariance Sandwich and Variance-Scaled Holomorphic Expansion]\label{thm:1.2}
+For every $0 < a \le b$, there exist constants $\delta_0 \in (0, 1 / 4]$, $C_2 \ge 0$, and $C_3 \ge 0$ such that every Borel probability measure $\mu$ on $\mathbb{R}$ with $\mu([a, b]) = 1$ (and parameters $m, m', v, v', \gamma_2(\mu)$ defined by \eqref{eq:4}, \eqref{eq:5}, and \eqref{eq:11}) satisfies:
+\begin{enumerate}
+\item $0 \le v \le ((b - a) / a)^2$, $(a / b)^4 v \le v' \le (b / a)^4 v$, and $(a / b)^3 v \le \ln(m m') \le (b / a)^2 v$;
+\item for every $u \in (0, 1)$, the function $x \mapsto \ln(m S_\mu(-x))$ is differentiable at $u$ with
+\begin{equation}\label{eq:15}
+\Bigl(\frac{a}{b}\Bigr)^4 v \le \frac{d}{du} \ln\bigl(m S_\mu(-u)\bigr) \le \Bigl(\frac{b}{a}\Bigr)^4 v, \qquad
+\exp\Bigl(\Bigl(\frac{a}{b}\Bigr)^4 v u\Bigr) \le m S_\mu(-u) \le \exp\Bigl(\Bigl(\frac{b}{a}\Bigr)^4 v u\Bigr);
+\end{equation}
+\item there exists a holomorphic function $G : B(0, \delta_0) \to \mathbb{C}$ with $G(0) = 0$, $G(u) \in \mathbb{R}$ and $m S_\mu(-u) = \exp(G(u))$ for all $u \in (0, \delta_0)$, and
+\begin{equation}\label{eq:16}
+\bigl|G(w) - v w\bigr| \le C_2 v |w|^2, \qquad
+\bigl|G(w) - \bigl(v w + \gamma_2(\mu) w^2\bigr)\bigr| \le C_3 v |w|^3 \qquad \bigl(|w| < \delta_0\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems 1.1 and 1.2 with a self-contained proof of $S$-transform multiplicativity resolves Conjecture 5.5.4 and Section 5.9, Open Problem (1) of~\cite{NN26} in full generality (without even requiring faithfulness of $\tau$), strengthening the conjectured $o(1)$ error to the exact $1 / N$ subleading term plus a uniform $O(N^{-2})$ remainder across every real exponent $s > 0$ and $p > 0$.
+
+\begin{theorem}[Sharp Second-Order Resolution of Conjecture 5.5.4 and Open Problem 5.9(1)]\label{thm:1.3}
+Let $\mu$ be a non-Dirac compactly supported Borel probability measure on $(0, \infty)$ with parameters $m, m', v, v', \gamma_2(\mu), c_1(s; \mu), \kappa_p, \beta_p(\mu)$ defined by \eqref{eq:4}, \eqref{eq:5}, \eqref{eq:9}, \eqref{eq:11}, and \eqref{eq:12}. Notice that $m, m', v, v' > 0$.
+\begin{enumerate}
+\item For every real $s > 0$, there exist $C \ge 0$ and $N_0 \ge 1$ depending only on $(\mu, s)$ such that for every unital complex $C^*$-algebra $M$, every tracial state $\tau$ on $M$, every $*$-free sequence $(X_i)_{i \ge 0}$ in $M^\times$ with identical positive-square spectral law $\mu$, and every $N \ge N_0$,
+\begin{equation}\label{eq:17}
+\Bigl|\ln \tau(Y_N^s) - \Bigl((s - 1) \ln(v s N) - \ln \Gamma(s + 1) + \frac{c_1(s; \mu)}{N}\Bigr)\Bigr| \le \frac{C}{N^2},
+\end{equation}
+and simultaneously $|\ln \tau((Y_N')^s) - ((s - 1) \ln(v' s N) - \ln \Gamma(s + 1) + c_1(s; \mu^{-1}) / N)| \le C / N^2$.
+\item For every real $p > 0$, there exist $C \ge 0$ and $N_0 \ge 1$ depending only on $(\mu, p)$ such that for every $(M, \tau, (X_i))$ as above and every $N \ge N_0$,
+\begin{equation}\label{eq:18}
+\Bigl|C_p(A_N) - \Bigl(N C_2(X_0) + \Bigl(\frac{1}{2} - \frac{1}{p}\Bigr) \ln N + \kappa_p + \frac{\beta_p(\mu)}{N}\Bigr)\Bigr| \le \frac{C}{N^2}.
+\end{equation}
+In particular, \eqref{eq:7} and \eqref{eq:8} hold unconditionally for all $s > 0$ and all $p > 0$. Moreover, $\kappa_2 = 0$, $\lim_{p \to \infty} \kappa_p = 1 / 2 + (1 / 4) \ln(v v')$, and $\lim_{p \to 0^+} (p \kappa_p + (1 / 2) \ln(v v' p^2 / 4)) = 0$.
+\end{enumerate}
+\end{theorem}
+
+Note also that the hypothesis of Theorem~\ref{thm:1.3} is unconditionally non-vacuous for every sequence of compactly supported laws on $(0, \infty)$: Theorem~\ref{thm:2.3} formalizes the reduced free product $C^*$-algebra realization~\cite{Avi82,VDN92} producing a unital complex $C^*$-algebra $M$, a faithful tracial state $\tau$, and $*$-free invertible elements $(X_i)_{i \ge 0}$ realizing any prescribed sequence $(\mu_i)_{i \ge 0}$ of compactly supported Borel probability laws on $(0, \infty)$.
+
+The fourth main result resolves Section 5.9, Open Problem (2) of~\cite{NN26} completely and identifies the exact cumulative-variance mechanism governing all non-identically distributed $*$-free products. Given arbitrary positive-square laws $(\mu_i)_{i \ge 0}$ supported in $[a, b] \subset (0, \infty)$ with first moments $m_i = \int x\,d\mu_i$, $m_i' = \int x^{-1}\,d\mu_i$ and normalized variances $v_i = \mathrm{Var}(\mu_i) / m_i^2$, $v_i' = \mathrm{Var}(\mu_i^{-1}) / (m_i')^2$ (allowing arbitrary degenerate factors with $v_i = 0$), set
+
+\begin{equation}\label{eq:19}
+Y_N = \Bigl(\prod_{i=0}^{N-1} m_i\Bigr)^{-1} A_N^* A_N, \qquad
+V_N = \sum_{i=0}^{N-1} v_i, \qquad V_N' = \sum_{i=0}^{N-1} v_i'.
+\end{equation}
+
+\begin{theorem}[Resolution of Open Problem 5.9(2): Non-Identical Cumulative-Variance Law and Dichotomy]\label{thm:1.4}
+Fix $0 < a \le b$.
+\begin{enumerate}
+\item (Uniform non-asymptotic law.) For every $s > 0$ there exists $K = K(a, b, s) \ge 0$, and for every $p > 0$ there exist $K_0 = K_0(a, b, p) \ge 0$ and $K_1 = K_1(a, b, p) \ge 0$, such that for every $(M, \tau)$ and every $*$-free sequence $(X_i)_{i \ge 0}$ in $M^\times$ whose positive-square laws $\mu_i$ satisfy $\mu_i([a, b]) = 1$, and for every integer $N \ge 1$,
+\begin{equation}\label{eq:20}
+\bigl|\ln \tau(Y_N^s) - (s - 1) \ln(1 + V_N)\bigr| \le K,
+\end{equation}
+\begin{equation}\label{eq:21}
+\Bigl|C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i) - \frac{p - 2}{4 p} \ln\bigl((1 + V_N)(1 + V_N')\bigr)\Bigr| \le K_0,
+\end{equation}
+\begin{equation}\label{eq:22}
+\Bigl|C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i)\Bigr| \le \Bigl|\frac{1}{2} - \frac{1}{p}\Bigr| \ln N + K_1.
+\end{equation}
+\item (Four-way bounded-defect dichotomy.) For every $p > 0$ with $p \neq 2$, the following four conditions are equivalent: (a) $\sup_{N \ge 1} |C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i)| < \infty$; (b) $\sum_{i=0}^\infty v_i < \infty$; (c) $\sum_{i=0}^\infty C_2(X_i) < \infty$; and (d) $\sup_{N \ge 1} C_p(A_N) < \infty$.
+\item (Sharp asymptotics for arbitrary divergent variance.) For every $s > 0$, there exist $V_0 = V_0(a, b, s) > 0$ and $C = C(a, b, s) \ge 0$ such that whenever $N \ge 1$ and $V_N \ge V_0$,
+\begin{equation}\label{eq:23}
+\bigl|\ln \tau(Y_N^s) - \bigl((s - 1) \ln(s V_N) - \ln \Gamma(s + 1)\bigr)\bigr| \le \frac{C}{V_N}.
+\end{equation}
+Consequently, for every $p > 0$, whenever $V_N \to \infty$ as $N \to \infty$ (at any linear or sublinear rate), one has $C_p(A_N) = \sum_{i=0}^{N-1} C_2(X_i) + \kappa_p(V_N, V_N') + o(1)$, where $\kappa_p(V_N, V_N')$ is given by \eqref{eq:9} with $(V_N, V_N')$ in place of $(v, v')$.
+\end{enumerate}
+\end{theorem}
+
+The fifth main result links the moment coefficients $s^{s - 1} / \Gamma(s + 1)$ directly to the continuous scaling profile of $\mu_1^{\boxtimes N}$ at scale $v N$ and yields a completely self-contained proof of the spectral-edge limit $\|Y_N\| / (v N) \to e$ and the logarithmic operator contrast asymptotic without external appeal to~\cite{DZ19},~\cite{Kar07}, or~\cite{Kar08b}. Define the parametric curve $x : (0, \pi) \to (0, e)$, its inverse angle $\theta : (0, e) \to (0, \pi)$, and the \emph{Lambert-$W$ scaling density} $\rho_\infty$ on $(0, e)$ (extended by $0$ outside $(0, e)$) by
+
+\begin{equation}\label{eq:24}
+x(\theta) = \frac{\sin \theta}{\theta}\,\exp(\theta \cot \theta), \qquad
+\rho_\infty(x) = \frac{\theta(x)}{\pi x} \qquad \bigl(0 < x < e\bigr).
+\end{equation}
+
+Note that the complex curve $z(\theta) = x(\theta)^{-1} e^{i \theta}$ satisfies $-z(\theta) e^{-1} = (-\theta \csc \theta e^{-\theta \cot \theta}) e^{i \theta}$, so that $W_0(-1 / x) = -\theta(x) \cot \theta(x) + i \theta(x)$ encodes the boundary values of the principal Lambert $W$ branch along its branch cut $(-\infty, -e^{-1})$ (compare the Stieltjes inversion in~\cite{SY13}, Section 3, and~\cite{DH04}, Section 4).
+
+\begin{theorem}[Lambert-$W$ Limit Density, Mellin Transform, and Spectral-Edge Law]\label{thm:1.5}
+The map $x(\theta)$ in \eqref{eq:24} is a strictly decreasing real-analytic bijection from $(0, \pi)$ onto $(0, e)$, and its associated density $\rho_\infty$ satisfies:
+\begin{enumerate}
+\item $\int_0^e x \rho_\infty(x)\,dx = 1$, $\int_0^e \rho_\infty(x)\,dx = \infty$, the two-term zero-edge limits $x \rho_\infty(x) \to 1$ and $(1 - x \rho_\infty(x)) \ln(1 / x) \to 1$ as $x \to 0^+$, the square-root upper-edge limit $\rho_\infty(x) / \sqrt{e - x} \to \sqrt{2} / (\pi e^{3/2})$ as $x \to e^-$, and for every real $s > 0$ the exact Mellin transform
+\begin{equation}\label{eq:25}
+\int_0^e x^s \rho_\infty(x)\,dx = \frac{1}{\pi s} \int_0^\pi x(\theta)^s\,d\theta = \frac{s^{s - 1}}{\Gamma(s + 1)};
+\end{equation}
+\item under the hypotheses of Theorem~\ref{thm:1.3} with $\tau$ faithful, for every continuous $g : \mathbb{R} \to \mathbb{R}$, $\tau(Y_N g(Y_N / (v N))) \to \int_0^e g(x) x \rho_\infty(x)\,dx$; for every continuous $\varphi : \mathbb{R} \to \mathbb{R}$ vanishing on $(-\infty, \delta]$ ($\delta > 0$), $v N\,\tau(\varphi(Y_N / (v N))) \to \int_0^e \varphi(x) \rho_\infty(x)\,dx$; and at the spectral edge,
+\begin{equation}\label{eq:26}
+\lim_{N \to \infty} \frac{\|Y_N\|}{v N} = e, \qquad \lim_{N \to \infty} \frac{\|Y_N'\|}{v' N} = e,
+\end{equation}
+\begin{equation}\label{eq:27}
+\mathrm{OLC}(A_N) = N C_2(X_0) + \frac{1}{2} \ln N + \frac{1}{2} + \frac{1}{4} \ln(v v') + o(1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Notice that the constant term $1 / 2 + (1 / 4) \ln(v v')$ in \eqref{eq:27} matches $\lim_{p \to \infty} \kappa_p$ from Theorem~\ref{thm:1.3}, confirming that the $N \to \infty$ and $p \to \infty$ limits commute at the level of all three asymptotic terms $N C_2(X_0)$, $(1 / 2 - 1 / p) \ln N$, and $\kappa_p$.
+
+\subsection{Proof Strategy and Organization}
+
+Section 2 develops the self-contained operator-algebraic and $S$-transform foundations in general unital complex $C^*$-algebras: automatic continuity of tracial states and reciprocal spectral laws (Proposition~\ref{pro:2.1}), exact $C_2$ additivity (Proposition~\ref{pro:2.2}), reduced free product realization on the alternating Fock space (Theorem~\ref{thm:2.3}), real-line Voiculescu transform inversion, reciprocal duality $S_{\mu^{-1}}(-u) = S_\mu(u - 1)^{-1}$, and holomorphic $S$-kernel germs (Proposition~\ref{pro:2.4}), Haagerup's algebraic resolvent identity paired with GNS spectral-measure construction to establish $S$-transform multiplicativity across arbitrary free products (Theorem~\ref{thm:2.5} and Corollary~\ref{cor:2.6}), and the global covariance derivative sandwich and uniform variance-scaled third-order holomorphic expansion of Theorem~\ref{thm:1.2} (proved in Section 2.4). A notable feature of the covariance proof is an exact cancellation of $t^2 m^2$ when comparing $\mathrm{Var}_\mu(y / (t + y))$ against $u (1 - u) \int t y / (t + y)^2\,d\mu(y)$, producing the clean pointwise estimate $((t + a) / (t + b))^4 v \le (d / du) \ln(m S_\mu(-u)) \le ((t + b) / (t + a))^4 v$ across every $t > 0$.
+
+Section 3 proves the unified all-order Hadamard finite-part $S$-transform formula and Cauchy--Lagrange inversion (Theorem~\ref{thm:1.1}), computes the exact Hadamard finite-part exponential moments $\mathrm{PF}_{s} (r^q e^{-r}) = (\prod_{j=0}^{q-1} (j + 1 - s)) / \Gamma(s + 1)$ and the closed-form Raney Beta integrals (Proposition~\ref{pro:3.1}), and executes a unified rescaled Laplace and saddle-point analysis ($r = v s N u$ for $s \notin \mathbb{N}$, circular contour $|w| = (v N)^{-1}$ or complex Taylor extraction for $s \in \mathbb{N}$) to establish Theorem~\ref{thm:1.3}.
+
+Section 4 treats non-identically distributed products and the Lambert-$W$ scaling limit: it establishes the limit properties of $\kappa_p$ and the exact rational subleading parameters of the Section 5.8 benchmark (Proposition~\ref{pro:4.1}), resolves Open Problem 5.9(2) by proving Theorem~\ref{thm:1.4} in all three regimes (uniform $O(1)$ variance formula, summable dichotomy, and arbitrary divergent $V_N \to \infty$), and establishes Theorem~\ref{thm:1.5}. Notably, the Mellin identity \eqref{eq:25} is obtained for integer $s = k \ge 1$ by transforming $(k \pi)^{-1} \int_0^\pi x(\theta)^k\,d\theta$ into a Cauchy residue integral of $(-\zeta)^{-k} e^{-k \zeta}$ along the curve $\zeta(\theta) = -\theta \cot \theta + i \theta$, and then extended to every real $s > 0$ by combining the reduced free product realization for the two-point law $(1 / 2)(\delta_{1/2} + \delta_{3/2})$, tilted weak convergence, uniform integrability near $0$ and $e$, and Theorem~\ref{thm:1.3}. Equally cleanly, the upper spectral-edge bound $\|Y_N\| \le e v N (1 + O(N^{-1}))$ follows in five lines by inserting the single radius $r = (v N)^{-1}$ into the Cauchy circle estimate of Theorem~\ref{thm:1.1}(2) and letting $k \to \infty$.
+
+Section 5 presents high-precision numerical verification across four benchmark regimes (including an exact six-digit match explaining the finite-$N$ offsets at $N = 1024$ observed in Section 5.8 of~\cite{NN26}) and summarizes the machine-checked formal verification in \leandecl{Arxiv261121667.lean}.
+
+\section{Tracial $C^*$-Probability Spaces and Quantitative $S$-Transform Calculus}
+
+\subsection{Spectral Laws, Exact Quadratic Additivity, and Free Product Realization}
+
+Let $M$ be a unital complex $C^*$-algebra and let $\tau : M \to \mathbb{C}$ be a tracial state. One says that an element $T \in M$ has \emph{spectral law} $\mu$ (a Borel probability measure on $\mathbb{R}$) with respect to $\tau$ if $T = b^* b$ for some $b \in M$ (so that $T$ is self-adjoint with real spectrum $\sigma_{\mathbb{R}}(T) \subset [0, \infty)$) and $\tau(f(T)) = \int_{\mathbb{R}} f(x)\,d\mu(x)$ for every continuous function $f : \mathbb{R} \to \mathbb{R}$, where $f(T)$ denotes the continuous functional calculus. A Borel probability measure $\mu$ on $\mathbb{R}$ is \emph{compactly supported on $(0, \infty)$} if $\mu([a, b]) = 1$ for some $0 < a \le b$, and \emph{non-degenerate} if $\mu(\{c\}) \neq 1$ for every $c \in \mathbb{R}$. For each $x \in M$, let $C^*(x) \subset M$ be the norm-closure of the unital $*$-subalgebra generated by $x$; a sequence $(X_i)_{i \ge 0}$ in $M$ is \emph{$*$-free} with respect to $\tau$ if $\tau(a_0 a_1 \dots a_r) = 0$ whenever $r \ge 0$, $a_j \in C^*(X_{i_j})$, $\tau(a_j) = 0$ for $0 \le j \le r$, and $i_j \neq i_{j+1}$ for $0 \le j < r$.
+
+\begin{proposition}[Continuity of Tracial States and Reciprocal Spectral Laws]\label{pro:2.1}
+Let $\tau$ be a tracial state on a unital complex $C^*$-algebra $M$.
+\begin{enumerate}
+\item The functional $\tau$ is bounded of norm $1$ (in particular continuous), with $|\tau(x)| \le \|x\|$ for all $x \in M$.
+\item If $T \in M$ has compactly supported spectral law $\mu$ on $[a, b] \subset (0, \infty)$, then for every real $s > 0$, $\tau(T^s) = \int_{(0, \infty)} x^s\,d\mu(x) \in (0, \infty)$; moreover $m > 0$, $m' > 0$, $\mu^{-1}$ is a Borel probability measure supported on $[b^{-1}, a^{-1}]$, and if $\mu$ is non-degenerate then $\mu^{-1}$ is non-degenerate with $v > 0$ and $v' > 0$.
+\item For every $A \in M^\times$ and $p > 0$, $\mathrm{Re}\,\tau(|A|^p) = \mathrm{Re}\,\tau((A^* A)^{p/2})$. If $X \in M^\times$ has positive-square spectral law $\mu$ supported on $[a, b] \subset (0, \infty)$, then $(X^{-1})^* X^{-1}$ has spectral law $\mu^{-1}$, and $C_2(X) = (1 / 4) \ln(m m') \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:1} For any self-adjoint $h \in M$, the shifted elements $\|h\| \cdot 1 \pm h$ have real spectra contained in $[0, 2 \|h\|]$, so $\|h\| \cdot 1 \pm h = g_\pm^2$ with $g_\pm = (\|h\| \cdot 1 \pm h)^{1/2}$ self-adjoint. Positivity and unitality of $\tau$ yield $\tau(h) \in \mathbb{R}$ and $|\tau(h)| \le \|h\|$. For general $x \in M$, choosing $\omega \in \mathbb{C}$ with $|\omega| = 1$ and $\omega \tau(x) = |\tau(x)|$, decomposing $\omega x = h_1 + i h_2$ with $h_1 = (\omega x + (\omega x)^*) / 2$ and $h_2 = (\omega x - (\omega x)^*) / (2 i)$ self-adjoint gives $|\tau(x)| = \tau(h_1) \le \|h_1\| \le \|x\|$.
+
+\eqref{eq:2} Fix $s > 0$. The function $f_s(t) = (\max(0, t))^s$ is continuous on $\mathbb{R}$ and agrees with $t \mapsto t^s$ on $[0, \infty) \supset \sigma_{\mathbb{R}}(T)$, so $T^s = f_s(T)$ by functional calculus and $\tau(T^s) = \int_{\mathbb{R}} f_s(x)\,d\mu(x) = \int_{[a, b]} x^s\,d\mu(x) \ge \min(a^s, b^s) > 0$. Since $x \mapsto x^{-1}$ is a homeomorphism of $[a, b]$ onto $[b^{-1}, a^{-1}]$, $\mu^{-1}$ is a Borel probability measure with $\mu^{-1}([b^{-1}, a^{-1}]) = 1$, $m \ge a > 0$, and $m' \ge b^{-1} > 0$. If $\mu$ is non-degenerate, then $\mu^{-1}(\{c\}) = \mu(\{c^{-1}\}) \neq 1$ for $c \neq 0$ and $\mu^{-1}(\{0\}) = 0 \neq 1$; if $v = 0$, then $(x - m)^2 = 0$ holds $\mu$-almost everywhere, forcing $\mu(\{m\}) = 1$, a contradiction, so $v > 0$ and symmetrically $v' > 0$.
+
+\eqref{eq:3} Since $\sigma_{\mathbb{R}}(A^* A) \subset [0, \infty)$ and $t \mapsto (\sqrt{t})^p = t^{p/2}$ on $[0, \infty)$, composition of continuous functional calculus gives $|A|^p = (A^* A)^{p/2}$. Next, let $T = X^* X$ and $S = (X^{-1})^* X^{-1} = (X X^*)^{-1}$. Both $T$ and $S$ are positive units of $M$, so $\sigma_{\mathbb{R}}(T) \subset [c, d]$ for some $0 < c \le d$. Set $c_0 = \min(a, c) > 0$ and $d_0 = \max(b, d)$. Notice that $S = (X^{-1})^* \cdot 1 \cdot X^{-1}$, and by induction on $k \ge 1$, $S^k = (X^{-1})^* T^{-(k - 1)} X^{-1}$, so traciality yields $\tau(S^k) = \tau(T^{-(k - 1)} X^{-1} (X^{-1})^*) = \tau(T^{-k})$; this identity also holds for $k = 0$ since $\tau(1) = 1$. Applying the continuous clamping function $\psi_k(t) = (\max(c_0, \min(d_0, t)))^{-k}$, which equals $t^{-k}$ on both $\sigma_{\mathbb{R}}(T)$ and $[a, b]$, one obtains $\tau(S^k) = \tau(\psi_k(T)) = \int x^{-k}\,d\mu(x) = \int y^k\,d\mu^{-1}(y)$ for all $k \ge 0$. By linearity, $\tau(P(S)) = \int P(y)\,d\mu^{-1}(y)$ for every real polynomial $P$. Given any continuous $f : \mathbb{R} \to \mathbb{R}$, set $R = \max(\|S\|, a^{-1})$, so both $\sigma_{\mathbb{R}}(S)$ and $[b^{-1}, a^{-1}]$ lie in $[0, R]$; approximating $f$ uniformly on $[0, R]$ by real polynomials (Weierstrass) and invoking $\|P(S) - f(S)\| \le \sup_{y \in [0, R]} |P(y) - f(y)|$ together with continuity of $\tau$ gives $\tau(f(S)) = \int f\,d\mu^{-1}$. Finally, $C_2(X) = (1 / 4) \ln(\tau(T) \tau(S)) = (1 / 4) \ln(m m')$, and by Cauchy--Schwarz $1 = (\int \sqrt{x} \cdot x^{-1/2}\,d\mu(x))^2 \le m m'$, so $C_2(X) \ge 0$.
+\end{proof}
+
+\begin{proposition}[Exact Additivity of $C_2$; compare~\cite{NN26}, Proposition~5.5.1]\label{pro:2.2}
+If $(X_i)_{i \ge 0}$ is a $*$-free sequence in $M^\times$ with compactly supported positive-square laws $(\mu_i)_{i \ge 0}$ on $(0, \infty)$, then for every $N \ge 0$,
+\begin{equation}\label{eq:28}
+\tau(A_N^* A_N) = \prod_{i=0}^{N-1} m_i, \qquad
+\tau\bigl((A_N^{-1})^* A_N^{-1}\bigr) = \prod_{i=0}^{N-1} m_i', \qquad
+C_2(A_N) = \sum_{i=0}^{N-1} C_2(X_i).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For any subset $J \subset \mathbb{N}$, let $\mathcal{B}_J$ denote the norm-closed unital $*$-subalgebra of $M$ generated by $\bigcup_{j \in J} C^*(X_j)$. Every product of generators from $\bigcup_{j \in J} C^*(X_j)$ expands, after multiplying consecutive factors belonging to the same $C^*(X_j)$ and writing each factor $b$ as $\tau(b) \cdot 1 + (b - \tau(b) \cdot 1)$, as a linear combination of $1$ and centered alternating products $b_1 \dots b_r$ with $b_q \in C^*(X_{j_q})$, $j_q \in J$, $j_q \neq j_{q+1}$, and $\tau(b_q) = 0$. Consequently, for any $k \notin J$ and $a \in C^*(X_k)$ with $\tau(a) = 0$, the product $a b_1 \dots b_r$ is still a centered alternating product (since $k \neq j_1$), so $\tau(a w) = 0$ for every element $w$ of the dense unital $*$-subalgebra generated by $\bigcup_{j \in J} C^*(X_j)$, and hence for every $w \in \mathcal{B}_J$ by continuity of $\tau$. Note also that each $X_j^{-1} = (X_j^* X_j)^{-1} X_j^*$ lies in $C^*(X_j)$ because $(X_j^* X_j)^{-1}$ is a continuous function of $X_j^* X_j \in C^*(X_j)$.
+
+Proceed now by induction on $N$. The case $N = 0$ is trivial since $A_0 = 1$ and $\tau(1) = 1$. For the step $N \to N + 1$, let $J = \{0, \dots, N - 1\}$; then $A_N A_N^* \in \mathcal{B}_J$ and $a = X_N^* X_N - m_N \cdot 1 \in C^*(X_N)$ satisfies $\tau(a) = 0$, so traciality yields $\tau(A_{N+1}^* A_{N+1}) = \tau((X_N^* X_N)(A_N A_N^*)) = m_N \tau(A_N A_N^*) + \tau(a A_N A_N^*) = m_N \tau(A_N^* A_N) = \prod_{i=0}^N m_i$. Similarly, $A_{N+1}^{-1} = A_N^{-1} X_N^{-1}$, so traciality gives $\tau((A_{N+1}^{-1})^* A_{N+1}^{-1}) = \tau((X_N^{-1} (X_N^{-1})^*) ((A_N^{-1})^* A_N^{-1}))$; since $X_N^{-1} (X_N^{-1})^* \in C^*(X_N)$ has trace $\tau((X_N^{-1})^* X_N^{-1}) = m_N'$ by Proposition~\ref{pro:2.1}(3) and $(A_N^{-1})^* A_N^{-1} \in \mathcal{B}_J$, one gets $\tau((A_{N+1}^{-1})^* A_{N+1}^{-1}) = m_N' \tau((A_N^{-1})^* A_N^{-1}) = \prod_{i=0}^N m_i'$. Taking $(1 / 4) \ln$ of the product of these two identities yields $C_2(A_{N+1}) = \sum_{i=0}^N C_2(X_i)$.
+\end{proof}
+
+\begin{theorem}[Reduced Free Product Realization; compare~\cite{Avi82,VDN92}]\label{thm:2.3}
+For every sequence $(\mu_i)_{i \ge 0}$ of compactly supported Borel probability measures on $(0, \infty)$, there exist a unital complex $C^*$-algebra $M$, a faithful tracial state $\tau$ on $M$, and a $*$-free sequence $(X_i)_{i \ge 0}$ in $M^\times$ such that $X_i^* X_i$ has spectral law $\mu_i$ with respect to $\tau$ for every $i \ge 0$.
+\end{theorem}
+
+\begin{proof}
+For each $i \ge 0$, choose $0 < a_i \le b_i$ with $\mu_i([a_i, b_i]) = 1$, form the complex Hilbert space $H_i = L^2(\mu_i; \mathbb{C})$ with distinguished unit vector $\xi_i = 1$, and select a Hilbert basis $(e_{i, \alpha})_{\alpha \in I_i}$ of the orthogonal complement $H_i^\circ = (\mathbb{C} \xi_i)^\perp$. Let $\mathcal{W}$ be the set of all reduced words $w = ((i_1, \alpha_1), \dots, (i_\ell, \alpha_\ell))$ ($\ell \ge 0$) with $i_q \neq i_{q+1}$ for $1 \le q < \ell$, including the empty word $\emptyset$, and form the Hilbert space $\mathcal{H} = \ell^2(\mathcal{W}; \mathbb{C})$ with standard orthonormal basis $(\delta_w)_{w \in \mathcal{W}}$ and vacuum vector $\Omega = \delta_\emptyset$.
+
+For each $i \ge 0$, every $f \in C([a_i, b_i]; \mathbb{C})$ defines a bounded multiplication operator $M_f$ on $H_i$ with $\|M_f\| \le \|f\|_\infty$ and adjoint $M_{\overline{f}}$. Identifying $\mathcal{H}$ isometrically with $H_i \otimes \mathcal{H}_i^{\mathrm{L}}$, where $\mathcal{H}_i^{\mathrm{L}}$ has basis $(\delta_w)_{w \in \mathcal{W}_i^{\mathrm{L}}}$ indexed by reduced words that do not begin with index $i$ (mapping $\xi_i \otimes \delta_w \mapsto \delta_w$ and $e_{i, \alpha} \otimes \delta_w \mapsto \delta_{(i, \alpha) w}$), one obtains a unital $*$-homomorphism $\lambda_i : C([a_i, b_i]; \mathbb{C}) \to \mathcal{B}(\mathcal{H})$ with $\|\lambda_i(f)\| \le \|f\|_\infty$. Symmetrically, decomposing each reduced word at its right end produces a unital $*$-homomorphism $\rho_i : C([a_i, b_i]; \mathbb{C}) \to \mathcal{B}(\mathcal{H})$. A direct check on basis vectors $\delta_w$ confirms that $\lambda_i(f) \rho_j(g) = \rho_j(g) \lambda_i(f)$ for all $i, j \ge 0$: when $w$ has length at least $2$, left and right operations act on disjoint ends; when $w = \emptyset$, both products send $\Omega$ to $(\int f\,d\mu_i)(\int g\,d\mu_j) \Omega + (\int g\,d\mu_j) f^\circ + (\int f\,d\mu_i) g^\circ + \pi_{i, j}(f^\circ, g^\circ)$, where $f^\circ = f - (\int f\,d\mu_i) \xi_i$, $g^\circ = g - (\int g\,d\mu_j) \xi_j$, and $\pi_{i, j}(f^\circ, g^\circ)$ is either the concatenated length-$2$ tensor $f^\circ \otimes g^\circ$ (if $i \neq j$) or the multiplication $(f^\circ g^\circ) \in H_i$ (if $i = j$, using commutativity of $C([a_i, b_i]; \mathbb{C})$); when $w = ((k, \gamma))$ has length $1$, left and right actions again agree by commutativity of $M_f$ and $M_g$ if $i = j = k$ and by concatenation otherwise.
+
+Let $M \subset \mathcal{B}(\mathcal{H})$ be the norm-closed unital $*$-subalgebra generated by $\bigcup_{i \ge 0} \lambda_i(C([a_i, b_i]; \mathbb{C}))$, and define $\tau : M \to \mathbb{C}$ by $\tau(T) = \langle \Omega, T \Omega \rangle$. Clearly $\tau(1) = 1$ and $\tau(T^* T) = \|T \Omega\|^2 \in [0, \infty)$. Every $T \in M$ commutes with the unital algebra $\mathcal{R}$ generated by all right operators $\rho_j(g)$. By induction on word length $\ell$, the subspace $\mathcal{R} \Omega$ contains $\delta_w$ for every $w \in \mathcal{W}$ (approximating $e_{j, \alpha} \in H_j^\circ$ in $L^2(\mu_j)$ by centered continuous functions on $[a_j, b_j]$ shows $\overline{\mathcal{R} \Omega} = \mathcal{H}$). Hence $\tau(T^* T) = 0$ implies $T \Omega = 0$, so $T(R \Omega) = R(T \Omega) = 0$ for all $R \in \mathcal{R}$, and therefore $T = 0$ by density: $\tau$ is faithful. Moreover, if $f_q \in C([a_{i_q}, b_{i_q}]; \mathbb{C})$ are centered ($\int f_q\,d\mu_{i_q} = 0$) with $i_q \neq i_{q+1}$ ($1 \le q \le r$), then $\lambda_{i_1}(f_1) \dots \lambda_{i_r}(f_r) \Omega$ lies in the closed span of words of length $r$ starting with $i_1$ and is orthogonal to $\Omega$. To check traciality, it suffices by linearity and density to compare $\tau(U V)$ and $\tau(V U)$ when $U = \lambda_{i_1}(f_1) \dots \lambda_{i_r}(f_r)$ and $V = \lambda_{j_1}(g_1) \dots \lambda_{j_q}(g_q)$ are centered alternating products (the case where $U = 1$ or $V = 1$ is immediate): then $\tau(U V) = \langle U^* \Omega, V \Omega \rangle$ vanishes unless $r = q$ and $(i_r, \dots, i_1) = (j_1, \dots, j_r)$, in which case it equals $\prod_{l=1}^r \langle \overline{f_{r+1-l}}, g_l \rangle_{L^2(\mu_{j_l})} = \prod_{l=1}^r \int f_{r+1-l} g_l\,d\mu_{j_l}$, which is manifestly symmetric under swapping $U$ and $V$.
+
+Finally, define $X_i = \lambda_i(s_i) \in M^\times$ with $s_i(x) = \sqrt{x}$ on $[a_i, b_i]$ (whose inverse in $M$ is $\lambda_i(s_i^{-1})$ since $a_i > 0$). Then $X_i^* X_i = \lambda_i(\mathrm{id}_{[a_i, b_i]})$; since $\lambda_i$ preserves continuous functional calculus, $\tau(f(X_i^* X_i)) = \langle \Omega, \lambda_i(f|_{[a_i, b_i]}) \Omega \rangle = \int_{[a_i, b_i]} f\,d\mu_i = \int_{\mathbb{R}} f\,d\mu_i$ for every continuous $f : \mathbb{R} \to \mathbb{R}$. Because $C^*(X_i) \subset \lambda_i(C([a_i, b_i]; \mathbb{C}))$ (closed since $\lambda_i(f) \mapsto \lambda_i(f) \Omega$ is bounded below on $C([a_i, b_i])$ or directly by closing $\lambda_i(C([a_i, b_i]))$ inside the operator family preserving the tensor decomposition $H_i \otimes \mathcal{H}_i^{\mathrm{L}}$), any centered alternating product $a_0 \dots a_r$ with $a_q \in C^*(X_{i_q})$ and $i_q \neq i_{q+1}$ maps $\Omega$ into the orthogonal complement of $\mathbb{C} \Omega$, proving $*$-freeness.
+\end{proof}
+
+\subsection{Real-Line Voiculescu Transform, Reciprocal Duality, and Holomorphic $S$-Kernel}
+
+For a Borel probability measure $\mu$ supported on $[a, b] \subset (0, \infty)$, the complex moment transform $\psi_\mu(z) = \int_{(0, \infty)} z y / (1 - z y)\,d\mu(y)$ is holomorphic on $\mathbb{C} \setminus [b^{-1}, a^{-1}]$. Restricting to the negative real axis $z = -1 / t$ ($t > 0$) yields the positive real transform
+
+\begin{equation}\label{eq:29}
+u_\mu(t) = -\psi_\mu\Bigl(-\frac{1}{t}\Bigr) = \int_{(0, \infty)} \frac{y}{t + y}\,d\mu(y) \qquad (t > 0).
+\end{equation}
+
+\begin{proposition}[Inversion, Reciprocal Duality, and Holomorphic Germ of the $S$-Kernel]\label{pro:2.4}
+Let $\mu$ be a Borel probability measure with $\mu([a, b]) = 1$ ($0 < a \le b$).
+\begin{enumerate}
+\item The function $u_\mu$ is a strictly decreasing continuous bijection from $(0, \infty)$ onto $(0, 1)$. Its inverse $t_\mu : (0, 1) \to (0, \infty)$ gives the real $S$-transform and regularized kernel
+\begin{equation}\label{eq:30}
+S_\mu(-u) = \frac{1 - u}{u\,t_\mu(u)} > 0, \qquad h_\mu(u) = \frac{1 - u}{S_\mu(-u)} = u\,t_\mu(u) > 0 \qquad \bigl(0 < u < 1\bigr),
+\end{equation}
+satisfying $\lim_{u \to 0^+} S_\mu(-u) = m^{-1}$, $\lim_{u \to 1^-} S_\mu(-u) = m'$, the dilation law $S_{D_c(\mu)}(-u) = c^{-1} S_\mu(-u)$ ($c > 0$), and the exact reciprocal duality
+\begin{equation}\label{eq:31}
+S_{\mu^{-1}}(-u) = S_\mu(u - 1)^{-1} \qquad \bigl(0 < u < 1\bigr).
+\end{equation}
+\item There exist $\delta \in (0, 1 / 2]$ and a holomorphic function $H : B(0, \delta) \to \mathbb{C}$ with $H(0) = m$, $\mathrm{Re}\,H(w) > 0$ for all $|w| < \delta$, $H(u) = h_\mu(u)$ for all $u \in (0, \delta)$, and, setting $z(w) = -w / H(w)$, $|z(w) y| \le 1 / 2$ for all $y \in [a, b]$ and $\psi_\mu(z(w)) = -w$ for all $|w| < \delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:1} For $0 < t_1 < t_2$ and $y \in [a, b]$, $0 < y / (t_2 + y) < y / (t_1 + y) < 1$, giving strict antitonicity on $(0, \infty)$ and $u_\mu(t) \in (0, 1)$. Moreover, $a / (t + a) \le u_\mu(t) \le b / (t + b)$ implies $\lim_{t \to 0^+} u_\mu(t) = 1$ and $\lim_{t \to \infty} u_\mu(t) = 0$; dominated convergence establishes continuity, so by the intermediate value theorem $u_\mu$ maps $(0, \infty)$ bijectively onto $(0, 1)$, and $t_\mu(u) = \inf\{t > 0 : u_\mu(t) \le u\}$ is its continuous two-sided inverse.
+
+As $u \to 0^+$, $t = t_\mu(u) \to \infty$, and $u t = \int y / (1 + y / t)\,d\mu(y) \to \int y\,d\mu(y) = m$ by dominated convergence, so $S_\mu(-u) = (1 - u) / (u t) \to m^{-1}$. As $u \to 1^-$, $t = t_\mu(u) \to 0^+$, and $(1 - u) / t = \int (t + y)^{-1}\,d\mu(y) \to \int y^{-1}\,d\mu(y) = m'$, so $S_\mu(-u) = ((1 - u) / t) / u \to m'$. For $c > 0$, $u_{D_c(\mu)}(c t) = \int c y / (c t + c y)\,d\mu(y) = u_\mu(t)$, whence $t_{D_c(\mu)}(u) = c t_\mu(u)$ and $S_{D_c(\mu)}(-u) = c^{-1} S_\mu(-u)$. For \eqref{eq:31}, fix $u \in (0, 1)$ and let $t = t_\mu(1 - u) > 0$; then
+
+\begin{equation}\label{eq:32}
+u_{\mu^{-1}}(t^{-1}) = \int_{(0, \infty)} \frac{y^{-1}}{t^{-1} + y^{-1}}\,d\mu(y) = \int_{(0, \infty)} \frac{t}{t + y}\,d\mu(y) = 1 - u_\mu(t) = u,
+\end{equation}
+
+so $t_{\mu^{-1}}(u) = t^{-1}$ and $S_{\mu^{-1}}(-u) = ((1 - u) / u) t = [(u / (1 - u)) / t]^{-1} = S_\mu(-(1 - u))^{-1} = S_\mu(u - 1)^{-1}$.
+
+\eqref{eq:2} On the disk $|z| < (2 b)^{-1}$, expanding $z y / (1 - z y) = \sum_{n=1}^\infty y^n z^n$ uniformly for $y \in [a, b]$ shows that $\psi_\mu$ is holomorphic with $\psi_\mu(0) = 0$ and $\psi_\mu'(0) = m > 0$. By the holomorphic inverse function theorem (equivalently, Banach contraction for $T_w(z) = z - m^{-1}(\psi_\mu(z) + w)$ on a small closed disk $|z| \le r_0 \le (2 b)^{-1}$), there exist $\delta \in (0, 1 / 2]$ and a holomorphic function $z : B(0, \delta) \to B(0, r_0)$ satisfying $\psi_\mu(z(w)) = -w$, $z(0) = 0$, and $z'(0) = -m^{-1}$. Thus $q(w) = -z(w) / w$ extends holomorphically across $w = 0$ with $q(0) = m^{-1} > 0$. Shrinking $\delta > 0$ so that $|q(w) - m^{-1}| \le (2 m)^{-1}$ on $B(0, \delta)$, the reciprocal $H(w) = q(w)^{-1}$ is holomorphic on $B(0, \delta)$ with $H(0) = m$, $\mathrm{Re}\,H(w) > 0$, and $z(w) = -w / H(w)$. For $u \in (0, \delta)$, uniqueness of the fixed point in $B(0, r_0)$ together with $-1 / t_\mu(u) \in (-r_0, 0)$ (for sufficiently small $\delta$) and $\psi_\mu(-1 / t_\mu(u)) = -u$ gives $z(u) = -1 / t_\mu(u)$, hence $H(u) = u t_\mu(u) = h_\mu(u)$.
+\end{proof}
+
+\subsection{Haagerup Resolvent Factorization and Multiplicativity Across Free Products}
+
+\begin{theorem}[Haagerup Resolvent Identity and $S$-Transform Multiplicativity; compare~\cite{Haa97,VDN92}]\label{thm:2.5}
+\leavevmode
+\begin{enumerate}
+\item Let $R$ be any unital $\mathbb{R}$-algebra, let $u \in (0, 1)$ and $t_1, t_2 \in \mathbb{R} \setminus \{0\}$, and set $\alpha = u / (1 - u)$. If $a, b, x_1, x_2 \in R$ satisfy $(1 - \alpha x_1) a = \alpha t_1 (1 + x_1)$ and $b (1 - \alpha x_2) = \alpha t_2 (1 + x_2)$, then
+\begin{equation}\label{eq:33}
+(1 - \alpha x_1)\bigl(1 + (\alpha t_1 t_2)^{-1} a b\bigr)(1 - \alpha x_2) = (1 + \alpha)(1 + \alpha x_1 x_2).
+\end{equation}
+\item Let $(M, \tau)$ be a unital complex $C^*$-algebra with a tracial state $\tau$, let $A_0, A_1 \subset M$ be norm-closed unital $*$-subalgebras that are free with respect to $\tau$, and let $T_0 \in A_0$, $T_1 \in A_1$ have compactly supported spectral laws $\mu_0, \mu_1$ on $(0, \infty)$. Then $T_0^{1/2} T_1 T_0^{1/2}$ admits a compactly supported spectral law $\nu$ on $(0, \infty)$ satisfying
+\begin{equation}\label{eq:34}
+S_\nu(-u) = S_{\mu_0}(-u)\,S_{\mu_1}(-u) \qquad \bigl(0 < u < 1\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\eqref{eq:1} Expanding the left-hand side of \eqref{eq:33} and inserting the two hypotheses directly gives
+
+\begin{equation}\label{eq:35}
+\begin{aligned}
+&(1 - \alpha x_1)(1 - \alpha x_2) + (\alpha t_1 t_2)^{-1}\bigl((1 - \alpha x_1) a\bigr)\bigl(b (1 - \alpha x_2)\bigr) \\
+&\qquad = 1 - \alpha x_1 - \alpha x_2 + \alpha^2 x_1 x_2 + \alpha(1 + x_1)(1 + x_2) \\
+&\qquad = 1 + \alpha + (\alpha + \alpha^2) x_1 x_2 = (1 + \alpha)(1 + \alpha x_1 x_2).
+\end{aligned}
+\end{equation}
+
+\eqref{eq:2} Choose $0 < a_j \le b_j$ with $\mu_j([a_j, b_j]) = 1$ ($j = 0, 1$), and put $S = T_0^{1/2} T_1 T_0^{1/2} = (T_1^{1/2} T_0^{1/2})^* (T_1^{1/2} T_0^{1/2})$. First verify the existence and positive support of $\nu$ without assuming faithfulness of $\tau$. Consider the positive linear functional $\Lambda : C(\mathbb{R}; \mathbb{R}) \to \mathbb{R}$ given by $\Lambda(f) = \mathrm{Re}\,\tau(f(S))$. By the GNS construction for $(M, \tau)$, the left ideal $\mathcal{N} = \{x \in M : \tau(x^* x) = 0\}$ is two-sided (by traciality), and completing $M / \mathcal{N}$ under $\langle [x], [y] \rangle = \tau(x^* y)$ produces a unital $*$-homomorphism $\pi : M \to \mathcal{B}(\mathcal{H}_\tau)$ such that $\tau(x) = \langle [1], \pi(x) [1] \rangle$ is faithful on $\overline{\pi(M)}$. For any continuous $\eta : \mathbb{R} \to \mathbb{R}$ vanishing on $[a_0, b_0]$, $\tau(\eta(T_0)^2) = \int \eta^2\,d\mu_0 = 0$, so $\eta(\pi(T_0)) = \pi(\eta(T_0)) = 0$; hence $\sigma_{\mathbb{R}}(\pi(T_0)) \subset [a_0, b_0]$ and similarly $\sigma_{\mathbb{R}}(\pi(T_1)) \subset [a_1, b_1]$. Thus $\pi(T_0)$ and $\pi(T_1)$ are positive and invertible with $\|\pi(T_j)\| \le b_j$ and $\|\pi(T_j)^{-1}\| \le a_j^{-1}$, so $\pi(S) = \pi(T_0)^{1/2} \pi(T_1) \pi(T_0)^{1/2}$ is positive and invertible with $\|\pi(S)\| \le b_0 b_1$ and $\|\pi(S)^{-1}\| \le (a_0 a_1)^{-1}$, giving $\sigma_{\mathbb{R}}(\pi(S)) \subset [a_0 a_1, b_0 b_1]$. Consequently $\Lambda(f)$ depends only on $f|_{[a_0 a_1, b_0 b_1]}$, is nonnegative whenever $f \ge 0$ on $[a_0 a_1, b_0 b_1]$, and satisfies $\Lambda(1) = 1$. Its right-continuous Stieltjes distribution function $F(x) = \inf\{\Lambda(g) : g \in C(\mathbb{R}; \mathbb{R}),\, g \ge \mathbf{1}_{(-\infty, x]}\}$ is nondecreasing with $F(x) = 0$ for $x < a_0 a_1$ and $F(x) = 1$ for $x \ge b_0 b_1$, and its Stieltjes measure $\nu$ satisfies $\nu([a_0 a_1, b_0 b_1]) = 1$ and $\tau(f(S)) = \int f\,d\nu$ for every continuous $f : \mathbb{R} \to \mathbb{R}$.
+
+Now fix $u \in (0, 1)$, put $\alpha = u / (1 - u)$ (note $(1 + \alpha)^{-1} = 1 - u$), $t_0 = t_{\mu_0}(u) > 0$, $t_1 = t_{\mu_1}(u) > 0$, and $t(u) = \alpha t_0 t_1 > 0$. Inside each closed unital $*$-subalgebra $A_j$, set $f_j = T_j (t_j \cdot 1 + T_j)^{-1} \in A_j$ and $x_j = u^{-1} f_j - 1 \in A_j$. By hypothesis, $\tau(f_j) = u_{\mu_j}(t_j) = u$, so $\tau(x_j) = 0$. Moreover, $1 - f_j = t_j (t_j \cdot 1 + T_j)^{-1} = (1 - u)(1 - \alpha x_j)$ commutes with $T_j$ and satisfies $(1 - f_j) T_j = t_j f_j = u t_j (1 + x_j)$; dividing by $1 - u$ shows that $a = T_0$, $b = T_1$, $x_0$, and $x_1$ satisfy the exact hypotheses of \eqref{eq:33}. Since $u t_j \to m(\mu_j) > 0$ as $u \to 0^+$ by Proposition~\ref{pro:2.4}(1), one has $\|x_j\| \le (u t_j)^{-1} \|T_j\| + 1 \le K$ for all sufficiently small $u > 0$, hence $\alpha \|x_0\| < 1$, $\alpha \|x_1\| < 1$, and $\alpha \|x_0 x_1\| < 1$ for all $u \in (0, u_0)$ (choosing $u_0 \in (0, 1 / 2)$ small enough that also $\|T_0\| \|T_1\| < t(u)$ and $\|S\| < t(u)$ on $(0, u_0)$). Inverting \eqref{eq:33} via the norm-convergent Neumann series $(1 + \alpha x_0 x_1)^{-1} = \sum_{n=0}^\infty (-\alpha)^n (x_0 x_1)^n$ yields
+
+\begin{equation}\label{eq:36}
+\bigl(1 + t(u)^{-1} T_0 T_1\bigr)^{-1} = (1 - u) \sum_{n=0}^\infty (-\alpha)^n (1 - \alpha x_1)(x_0 x_1)^n (1 - \alpha x_0).
+\end{equation}
+
+For each $n \ge 0$, write $(1 - \alpha x_1)(x_0 x_1)^n (1 - \alpha x_0) = (x_0 x_1)^n - \alpha x_1 (x_0 x_1)^n - \alpha (x_0 x_1)^n x_0 + \alpha^2 (x_1 x_0)^{n+1}$. Every term with $n \ge 1$, as well as $-\alpha x_1$, $-\alpha x_0$, and $\alpha^2 x_1 x_0$ at $n = 0$, is a strictly alternating product of the centered elements $x_0 \in A_0$ and $x_1 \in A_1$, hence vanishes under $\tau$ by freeness. Applying the continuous functional $\tau$ to \eqref{eq:36} leaves only the constant $n = 0$ term: $\tau((1 + t(u)^{-1} T_0 T_1)^{-1}) = 1 - u$. On the other hand, expanding $(1 + t(u)^{-1} T_0 T_1)^{-1}$ and $(1 + t(u)^{-1} S)^{-1}$ in geometric series and using $\tau((T_0^{1/2} T_1 T_0^{1/2})^n) = \tau((T_0 T_1)^n)$ for all $n \ge 0$ gives $1 - u_\nu(t(u)) = \tau((1 + t(u)^{-1} S)^{-1}) = 1 - u$, so $u_\nu(t(u)) = u$ for all $u \in (0, u_0)$. Finally, $u_\mu$ is real-analytic on $(0, \infty)$ with strictly negative derivative $-\int y / (t + y)^2\,d\mu(y) < 0$, so $t_{\mu_0}$, $t_{\mu_1}$, $t(u)$, and $u \mapsto u_\nu(t(u))$ are all real-analytic on the connected interval $(0, 1)$. By the real-analytic identity principle, $u_\nu(t(u)) = u$ for all $u \in (0, 1)$, so $t_\nu(u) = t(u) = (u / (1 - u)) t_{\mu_0}(u) t_{\mu_1}(u)$ and $S_\nu(-u) = ((1 - u) / u) t_\nu(u)^{-1} = S_{\mu_0}(-u) S_{\mu_1}(-u)$ for all $u \in (0, 1)$.
+\end{proof}
+
+\begin{corollary}[Product Spectral Laws, Multiplicative $S$-Transform, and Norm Edges]\label{cor:2.6}
+Let $(X_i)_{i \ge 0}$ be a $*$-free sequence in $M^\times$ with compactly supported positive-square laws $(\mu_i)_{i \ge 0}$ on $(0, \infty)$. For every $N \ge 1$, both the mean-normalized element $Y_N$ in \eqref{eq:19} and its inverse counterpart $Y_N' = (\prod_{i=0}^{N-1} m_i')^{-1} (A_N^{-1})^* A_N^{-1}$ admit compactly supported unit-mean spectral laws $\nu_N$ and $\nu_N'$ on $(0, \infty)$ satisfying, for every $u \in (0, 1)$,
+\begin{equation}\label{eq:37}
+S_{\nu_N}(-u) = \prod_{i=0}^{N-1} \bigl(m_i\,S_{\mu_i}(-u)\bigr), \qquad
+S_{\nu_N'}(-u) = \prod_{i=0}^{N-1} \bigl(m_i'\,S_{\mu_i^{-1}}(-u)\bigr).
+\end{equation}
+Moreover, if $\tau$ is faithful, then for every $R \ge 0$, $\nu_N((R, \infty)) = 0$ implies $\|Y_N\| \le R$, and for every $r \ge 0$, $\nu_N((r, \infty)) > 0$ implies $r < \|Y_N\|$ (and identically for $(Y_N', \nu_N')$).
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{pro:2.4}(1) ($S_{D_{1/m}(\mu)}(-u) = m S_\mu(-u)$), it suffices to show by induction on $N \ge 1$ that $P_N = A_N^* A_N$ has a compactly supported spectral law $\widetilde{\nu}_N$ on $(0, \infty)$ with $S_{\widetilde{\nu}_N}(-u) = \prod_{i=0}^{N-1} S_{\mu_i}(-u)$, and then rescale by $(\prod_{i=0}^{N-1} m_i)^{-1}$ (unit mean follows from Proposition~\ref{pro:2.2}). For $N = 1$, $P_1 = X_0^* X_0$ has law $\mu_0$. Assuming the claim for $N$, write $P_{N+1} = A_N^* (X_N^* X_N) A_N$. Let $T_0 = X_N^* X_N \in C^*(X_N)$ and $T_1 = A_N A_N^* \in \mathcal{B}_{\{0, \dots, N - 1\}}$. Since $\tau(T_1^n) = \tau(P_N^n)$ for every $n \ge 0$, polynomial approximation shows that $T_1$ has the same spectral law $\widetilde{\nu}_N$ as $P_N$. The closed unital $*$-subalgebras $C^*(X_N)$ and $\mathcal{B}_{\{0, \dots, N - 1\}}$ are free with respect to $\tau$ (expanding every centered element of $\mathcal{B}_{\{0, \dots, N - 1\}}$ into centered alternating products from $\{0, \dots, N - 1\}$), so Theorem~\ref{thm:2.5}(2) supplies a compactly supported law $\widetilde{\nu}_{N+1}$ on $(0, \infty)$ for $T_0^{1/2} T_1 T_0^{1/2}$ with $S_{\widetilde{\nu}_{N+1}}(-u) = S_{\mu_N}(-u) S_{\widetilde{\nu}_N}(-u)$. Since $\tau(P_{N+1}^n) = \tau((T_0 T_1)^n) = \tau((T_0^{1/2} T_1 T_0^{1/2})^n)$ for every $n \ge 0$, polynomial approximation shows that $P_{N+1}$ also has spectral law $\widetilde{\nu}_{N+1}$. For $Y_N'$, note that $A_N^{-1} = X_0^{-1} \dots X_{N-1}^{-1}$ is the product in reverse index order of $(X_i^{-1})$ with positive-square laws $\mu_i^{-1}$ (Proposition~\ref{pro:2.1}(3)), so the identical induction yields $\nu_N'$.
+
+When $\tau$ is faithful and $\nu_N((R, \infty)) = 0$ ($R \ge 0$), let $\eta(t) = \max(0, t - R)$; then $\tau(\eta(Y_N)^2) = \int \eta^2\,d\nu_N = 0$, so $\eta(Y_N) = 0$, giving $\sigma_{\mathbb{R}}(Y_N) \subset [0, R]$ and $\|Y_N\| \le R$ by the $C^*$-spectral-radius identity for self-adjoint elements. Conversely, if $r \ge \|Y_N\|$, then $\sigma_{\mathbb{R}}(Y_N) \subset [0, r]$, so $\tau(\max(0, Y_N - r)) = 0$ and $\int_{(r, \infty)} (x - r)\,d\nu_N(x) = 0$, forcing $\nu_N((r, \infty)) = 0$; contrapositively, $\nu_N((r, \infty)) > 0$ implies $r < \|Y_N\|$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:1.2}: Global Covariance Monotonicity and Holomorphic Jet}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.2}]
+Fix $0 < a \le b$ and any Borel probability measure $\mu$ with $\mu([a, b]) = 1$.
+
+\emph{Part 1.} Clearly $a \le m \le b$ and $b^{-1} \le m' \le a^{-1}$, and $|x - m| \le b - a$ for $x \in [a, b]$, so $0 \le v \le (b - a)^2 / a^2$. By Tonelli's theorem, $\mathrm{Var}(\mu) = (1 / 2) \iint (x - y)^2\,d\mu(x)\,d\mu(y)$ and
+
+\begin{equation}\label{eq:38}
+\mathrm{Var}(\mu^{-1}) = \frac{1}{2} \iint_{[a, b]^2} \frac{(x - y)^2}{x^2 y^2}\,d\mu(x)\,d\mu(y) \in \bigl[b^{-4} \mathrm{Var}(\mu),\, a^{-4} \mathrm{Var}(\mu)\bigr].
+\end{equation}
+
+Using $a^2 \le m^2 \le b^2$ and $a^2 \le (m')^{-2} \le b^2$ in $v' = \mathrm{Var}(\mu^{-1}) / (m')^2$ gives $(a / b)^4 v \le v' \le (b / a)^4 v$. Similarly,
+
+\begin{equation}\label{eq:39}
+m m' - 1 = \frac{1}{2} \iint_{[a, b]^2} \bigl(x y^{-1} + y x^{-1} - 2\bigr)\,d\mu(x)\,d\mu(y)
+= \frac{1}{2} \iint_{[a, b]^2} \frac{(x - y)^2}{x y}\,d\mu(x)\,d\mu(y),
+\end{equation}
+
+so $(a / b)^2 v \le m^2 b^{-2} v \le m m' - 1 \le m^2 a^{-2} v \le (b / a)^2 v$. The inequality $\ln(1 + \xi) \le \xi$ ($\xi \ge 0$) gives $\ln(m m') \le (b / a)^2 v$, while $1 \le m m' \le b / a$ and the mean value bound $\ln(1 + \xi) \ge \xi / (1 + \xi) \ge (a / b) \xi$ for $0 \le \xi \le b / a - 1$ give $\ln(m m') \ge (a / b)^3 v$.
+
+\emph{Part 2.} Fix $u \in (0, 1)$ and set $t = t_\mu(u) > 0$. Differentiating $u_\mu(t) = \int y / (t + y)\,d\mu(y)$ under the integral sign yields $u_\mu'(t) = -\int y / (t + y)^2\,d\mu(y) < 0$, so $t_\mu$ is differentiable at $u$ with $-t_\mu'(u) / t = (\int t y / (t + y)^2\,d\mu(y))^{-1}$. Write $p_t(y) = y / (t + y) \in (0, 1)$ and $I(t) = \int p_t(y)(1 - p_t(y))\,d\mu(y) = \int t y / (t + y)^2\,d\mu(y) > 0$. Since $\int p_t\,d\mu = u$, one has $u (1 - u) - I(t) = \int p_t^2\,d\mu - u^2 = \mathrm{Var}_\mu(p_t)$, and therefore
+
+\begin{equation}\label{eq:40}
+\frac{d}{du} \ln\bigl(m S_\mu(-u)\bigr) = -\frac{1}{1 - u} - \frac{1}{u} - \frac{t_\mu'(u)}{t}
+= \frac{1}{I(t)} - \frac{1}{u(1 - u)} = \frac{\mathrm{Var}_\mu(p_t)}{u(1 - u)\,I(t)}.
+\end{equation}
+
+Using $p_t(x) - p_t(y) = t (x - y) / ((t + x)(t + y))$ gives
+
+\begin{equation}\label{eq:41}
+\frac{t^2 m^2 v}{(t + b)^4} \le \mathrm{Var}_\mu(p_t) = \frac{1}{2} \iint_{[a, b]^2} \frac{t^2 (x - y)^2}{(t + x)^2 (t + y)^2}\,d\mu(x)\,d\mu(y) \le \frac{t^2 m^2 v}{(t + a)^4}.
+\end{equation}
+
+For the denominator of \eqref{eq:40}, integrating $y / (t + b) \le p_t(y) \le y / (t + a)$, $t / (t + b) \le 1 - p_t(y) \le t / (t + a)$, and $t y / (t + b)^2 \le p_t(y)(1 - p_t(y)) \le t y / (t + a)^2$ against $\mu$ gives $m / (t + b) \le u \le m / (t + a)$, $t / (t + b) \le 1 - u \le t / (t + a)$, and $t m / (t + b)^2 \le I(t) \le t m / (t + a)^2$. Multiplying these three inequalities shows that $t^2 m^2 / (t + b)^4 \le u (1 - u) I(t) \le t^2 m^2 / (t + a)^4$. Cancelling $t^2 m^2 > 0$ against \eqref{eq:41} yields
+
+\begin{equation}\label{eq:42}
+\Bigl(\frac{a}{b}\Bigr)^4 v \le \Bigl(\frac{t + a}{t + b}\Bigr)^4 v \le \frac{d}{du} \ln\bigl(m S_\mu(-u)\bigr) \le \Bigl(\frac{t + b}{t + a}\Bigr)^4 v \le \Bigl(\frac{b}{a}\Bigr)^4 v,
+\end{equation}
+
+where $(t + b) / (t + a) \le b / a$ follows from $t > 0$ and $a \le b$. Because $\lim_{x \to 0^+} \ln(m S_\mu(-x)) = 0$ by Proposition~\ref{pro:2.4}(1), integrating \eqref{eq:42} from $0$ to $u$ and exponentiating establishes both inequalities in \eqref{eq:15}.
+
+\emph{Part 3.} Pass to the unit-mean dilation $\mu_1 = D_{1/m}(\mu)$, supported on $[a / b, b / a]$ with $\int \xi\,d\mu_1(\xi) = 1$, $\int (\xi - 1)^2\,d\mu_1(\xi) = v$, and $S_{\mu_1}(-u) = m S_\mu(-u)$. Set $L = b / a \ge 1$ and observe the exact algebraic decomposition, valid for all $|z| \le r_1 = (4 L)^{-1}$ and $\xi \in [L^{-1}, L]$:
+
+\begin{equation}\label{eq:43}
+\frac{z \xi}{1 - z \xi} - \frac{z}{1 - z} = \frac{z (\xi - 1)}{(1 - z)^2} + \frac{z^2 (\xi - 1)^2}{(1 - z)^2 (1 - z \xi)}.
+\end{equation}
+
+Integrating \eqref{eq:43} against $\mu_1$ kills the linear $(\xi - 1)$ term (since $\mu_1$ has unit mean) and gives $\psi_{\mu_1}(z) = z / (1 - z) + z^2 \Phi(z)$, where $\Phi(z) = (1 - z)^{-2} \int (\xi - 1)^2 (1 - z \xi)^{-1}\,d\mu_1(\xi)$ is holomorphic on $B(0, 2 r_1)$ with uniform variance-scaled bounds $|\Phi(z)| \le (32 / 9) v$ and $|\Phi'(z)| \le C_0(L) v$ on $|z| \le r_1$ (note $|1 - z| \ge 3 / 4$ and $|1 - z \xi| \ge 3 / 4$). Since $v \le (L - 1)^2$, choosing $\delta_1 \in (0, 1 / 2]$ depending only on $L$ sufficiently small yields a unique holomorphic solution $z : B(0, 2 \delta_1) \to B(0, r_1)$ of $\psi_{\mu_1}(z(w)) = -w$. Solving $z(w) / (1 - z(w)) = -w - z(w)^2 \Phi(z(w))$ as $z(w) = (-w - z(w)^2 \Phi(z(w))) / (1 - w - z(w)^2 \Phi(z(w)))$ gives
+
+\begin{equation}\label{eq:44}
+Q(w) = (1 - w)\Bigl(-\frac{z(w)}{w}\Bigr) = 1 + \frac{z(w)^2 \Phi(z(w))}{w\bigl(1 - w - z(w)^2 \Phi(z(w))\bigr)}.
+\end{equation}
+
+Since $|z(w)| \le C_1(L) |w|$ on $|w| \le 2 \delta_1$, shrinking $\delta_1$ (depending only on $L$) ensures $|Q(w) - 1| \le \min(1 / 2, M_1(L) v |w|)$ for all $|w| \le 2 \delta_1$, with $Q(u) = m S_\mu(-u) > 0$ on $(0, 2 \delta_1)$. Defining $G(w) = \mathrm{Log}\,Q(w)$ via the principal complex logarithm on $B(0, 2 \delta_1)$, one obtains a holomorphic function with $G(0) = 0$, $G(u) = \ln(m S_\mu(-u)) \in \mathbb{R}$ for $u \in (0, 2 \delta_1)$, and $|G(w)| \le 2 M_1(L) v |w|$ for all $|w| \le 2 \delta_1$.
+
+Set $\delta_0 = \min(\delta_1, 1 / 4) \in (0, 1 / 4]$. Substituting $z(w) = -w (1 + a_1 w + a_2 w^2 + O(w^3))$ into $\psi_{\mu_1}(z) = z + (1 + v) z^2 + (1 + 3 v + \mu_3) z^3 + O(z^4) = -w$ (where $\mu_3 = \int (\xi - 1)^3\,d\mu_1(\xi)$) yields $a_1 = 1 + v$ and $a_2 = 2 (1 + v)^2 - (1 + 3 v + \mu_3) = 1 + v + 2 v^2 - \mu_3$, so
+
+\begin{equation}\label{eq:45}
+Q(w) = (1 - w)\bigl(1 + a_1 w + a_2 w^2 + O(w^3)\bigr) = 1 + v w + \bigl(2 v^2 - \mu_3\bigr) w^2 + O(w^3).
+\end{equation}
+
+Applying $\mathrm{Log}(1 + \zeta) = \zeta - \zeta^2 / 2 + O(\zeta^3)$ identifies $G'(0) = v$ and $G''(0) / 2 = (2 v^2 - \mu_3) - v^2 / 2 = (3 / 2) v^2 - \mu_3 = \gamma_2(\mu)$. Finally, for every $n \ge 2$, Cauchy's estimate on the circle $|\zeta| = 2 \delta_0$ gives $|G^{(n)}(0) / n!| \le 2 M_1(L) v (2 \delta_0)^{-(n - 1)}$; summing the tail of $G(w) = \sum_{n=1}^\infty (G^{(n)}(0) / n!) w^n$ for $|w| < \delta_0$ (where $|w| / (2 \delta_0) < 1 / 2$) yields $|G(w) - v w| \le C_2 v |w|^2$ with $C_2 = 2 M_1(L) / \delta_0$ and $|G(w) - (v w + \gamma_2(\mu) w^2)| \le C_3 v |w|^3$ with $C_3 = M_1(L) / \delta_0^2$.
+\end{proof}
+
+\section{Unified Hadamard Finite-Part Formula and Resolution of Conjecture 5.5.4}
+
+\subsection{Proof of Theorem~\ref{thm:1.1}: Hadamard Continuation and Cauchy--Lagrange Inversion}
+
+The key identity underlying both the sub-unit formula \eqref{eq:10} and its all-order Hadamard extension \eqref{eq:13} is the elementary Beta and Euler reflection integral: for every real $\alpha \in (0, 1)$ and $y > 0$, substituting $t = y \xi$ and $\xi = (1 - \eta) / \eta$ yields
+
+\begin{equation}\label{eq:46}
+\int_0^\infty \frac{t^{\alpha - 1}}{t + y}\,dt = y^{\alpha - 1} \int_0^1 \eta^{-\alpha} (1 - \eta)^{\alpha - 1}\,d\eta = y^{\alpha - 1} \Gamma(\alpha) \Gamma(1 - \alpha) = \frac{\pi}{\sin(\pi \alpha)}\,y^{\alpha - 1}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.1}]
+Choose $0 < a \le b$ with $\nu([a, b]) = 1$, and denote $m_\ell = \int y^\ell\,d\nu(y)$ ($\ell \ge 1$).
+
+\emph{Part 1.} Fix $k \in \mathbb{N}$ and $s \in (k, k + 1)$, and put $\alpha = s - k \in (0, 1)$. Observe that $\sin(\pi s) = (-1)^k \sin(\pi \alpha) \neq 0$, and note the exact finite geometric remainder identity for every $t > 0$ and $y > 0$:
+
+\begin{equation}\label{eq:47}
+\frac{y}{t + y} - \sum_{\ell = 0}^{k - 1} (-1)^\ell y^{\ell + 1} t^{-(\ell + 1)} = (-1)^k t^{-k} \frac{y^{k + 1}}{t + y}.
+\end{equation}
+
+Integrating \eqref{eq:47} against $\nu$ gives the strictly positive subtracted transform
+
+\begin{equation}\label{eq:48}
+g_k(t) = (-1)^k \Bigl(u_\nu(t) - \sum_{\ell = 0}^{k - 1} (-1)^\ell m_{\ell + 1} t^{-(\ell + 1)}\Bigr) = t^{-k} \int_{(0, \infty)} \frac{y^{k + 1}}{t + y}\,d\nu(y) > 0 \qquad (t > 0).
+\end{equation}
+
+Multiplying \eqref{eq:48} by $t^{s - 1}$ gives $t^{s - 1} g_k(t) = \int t^{\alpha - 1} y^{k + 1} / (t + y)\,d\nu(y)$; by Tonelli's theorem and \eqref{eq:46},
+
+\begin{equation}\label{eq:49}
+\int_0^\infty t^{s - 1} g_k(t)\,dt = \int_{(0, \infty)} y^{k + 1} \Bigl(\int_0^\infty \frac{t^{\alpha - 1}}{t + y}\,dt\Bigr)\,d\nu(y) = \frac{\pi}{\sin(\pi \alpha)} \int_{(0, \infty)} y^s\,d\nu(y),
+\end{equation}
+
+since $k + 1 + (\alpha - 1) = k + \alpha = s$. For every finite cutoff $T > 0$, set $\varepsilon = u_\nu(T) \in (0, 1)$, so $T = t_\nu(\varepsilon)$, $T^s \varepsilon = \varepsilon^{1 - s} h_\nu(\varepsilon)^s$, and $\varepsilon \to 0^+$ as $T \to \infty$. Multiplying \eqref{eq:48} by $s t^{s - 1}$ and integrating directly over $(0, T)$, evaluating $\int_0^T s t^{s - 1} u_\nu(t)\,dt = T^s \varepsilon + \int_\varepsilon^1 t_\nu(u)^s\,du = \varepsilon^{1 - s} h_\nu(\varepsilon)^s + \int_\varepsilon^1 u^{-s} h_\nu(u)^s\,du$ by integration by parts with $u = u_\nu(t)$, and evaluating $\int_0^T t^{s - \ell - 2}\,dt = T^{s - \ell - 1} / (s - \ell - 1)$ for each $0 \le \ell \le k - 1$ (integrable at $t = 0$ since $s - \ell - 1 \ge s - k = \alpha > 0$), yields
+
+\begin{equation}\label{eq:50}
+(-1)^k s \int_0^T t^{s - 1} g_k(t)\,dt = \int_\varepsilon^1 u^{-s} h_\nu(u)^s\,du + \varepsilon^{1 - s} h_\nu(\varepsilon)^s - s \sum_{\ell = 0}^{k - 1} (-1)^\ell m_{\ell + 1} \frac{T^{s - \ell - 1}}{s - \ell - 1}.
+\end{equation}
+
+When $k = 0$, the sum is empty and $\varepsilon^{1 - s} h_\nu(\varepsilon)^s \to 0 \cdot m_1^s = 0$ as $T \to \infty$ since $1 - s > 0$, recovering \eqref{eq:10} directly by monotone convergence.
+
+Now let $(c_j)_{j=0}^{k-1}$ satisfy $|h_\nu(u)^s - \sum_{j=0}^{k-1} c_j u^j| \le C u^k$ on $(0, \delta)$. On $(0, \delta)$, the subtracted integrand is bounded by $C u^{k - s} = C u^{-\alpha}$, which is integrable at $0$ since $\alpha < 1$; on $[\delta, 1)$, $u^{-s} \le \delta^{-s}$ and $h_\nu(u) = (1 - u) / S_\nu(-u) \le b$ (as $u_\nu(t) \le b / (t + b)$ implies $u t_\nu(u) \le b (1 - u) \le b$), proving integrability on $(0, 1)$. For $\varepsilon \in (0, \delta)$, substituting $\int_\varepsilon^1 c_j u^{j - s}\,du = (1 - \varepsilon^{j + 1 - s}) c_j / (j + 1 - s)$ into \eqref{eq:50} gives
+
+\begin{equation}\label{eq:51}
+(-1)^k s \int_0^T t^{s - 1} g_k(t)\,dt = \int_\varepsilon^1 u^{-s}\Bigl(h_\nu(u)^s - \sum_{j=0}^{k-1} c_j u^j\Bigr)\,du + \sum_{j=0}^{k-1} \frac{c_j}{j + 1 - s} + E(T),
+\end{equation}
+
+where the boundary term is
+
+\begin{equation}\label{eq:52}
+E(T) = \varepsilon^{1 - s} h_\nu(\varepsilon)^s - \sum_{j=0}^{k-1} \frac{c_j}{j + 1 - s}\,\varepsilon^{j + 1 - s} - s \sum_{\ell = 0}^{k - 1} (-1)^\ell m_{\ell + 1} \frac{T^{s - \ell - 1}}{s - \ell - 1}.
+\end{equation}
+
+As $T \to \infty$, both the left-hand side of \eqref{eq:51} (by \eqref{eq:49}) and the first two terms on the right-hand side of \eqref{eq:51} (by dominated convergence) converge to finite real limits, so $\lim_{T \to \infty} E(T) = E_\infty \in \mathbb{R}$ exists. On the other hand, Proposition~\ref{pro:2.4}(2) implies that $\varepsilon(T) = u_\nu(T) = m_1 T^{-1} - m_2 T^{-2} + \dots + (-1)^{k-1} m_k T^{-k} + O(T^{-(k + 1)})$ is an analytic series in $T^{-1}$ with leading term $m_1 T^{-1}$ ($m_1 > 0$), while $\varepsilon^{1 - s} (h_\nu(\varepsilon)^s - \sum_{j=0}^{k-1} c_j \varepsilon^j) = O(\varepsilon^{k + 1 - s}) = O(T^{-(1 - \alpha)}) \to 0$ because $k + 1 - s = 1 - \alpha > 0$. Thus, modulo $o(1)$ as $T \to \infty$,
+
+\begin{equation}\label{eq:53}
+E(T) = \sum_{j=0}^{k-1} \frac{j - s}{j + 1 - s}\,c_j\,\varepsilon(T)^{j + 1 - s} - s \sum_{\ell = 0}^{k - 1} (-1)^\ell m_{\ell + 1} \frac{T^{s - \ell - 1}}{s - \ell - 1} + o(1).
+\end{equation}
+
+Expanding $\varepsilon(T)^{j + 1 - s} = m_1^{j + 1 - s} T^{s - j - 1} (1 - (m_2 / m_1) T^{-1} + \dots)^{j + 1 - s}$ in powers of $T^{-1}$ produces exclusively fractional powers $T^{s - 1 - q} = T^{k - q - 1 + \alpha}$ for $0 \le q \le k - 1$ (every exponent $k - q - 1 + \alpha \ge \alpha > 0$ is strictly positive) plus a remainder $O(T^{-(1 - \alpha)}) = o(1)$; it contains \emph{no} constant $T^0$ term because $\alpha \in (0, 1)$ is non-integer. Since $E(T)$ converges to $E_\infty$ as $T \to \infty$, each positive power $T^{k - q - 1 + \alpha}$ must cancel in descending order $q = 0, 1, \dots, k - 1$, leaving $E_\infty = 0$. Passing to the limit $T \to \infty$ in \eqref{eq:51} and combining with \eqref{eq:49} and $(-1)^k \sin(\pi \alpha) = \sin(\pi s)$ yields \eqref{eq:13}.
+
+\emph{Part 2.} Let $(\delta_1, H_1)$ be a holomorphic $S$-kernel germ for $\nu$ given by Proposition~\ref{pro:2.4}(2), and put $\delta_* = \min(\delta, \delta_1) > 0$. Both $H$ and $H_1$ are holomorphic on the connected open disk $B(0, \delta_*)$ and agree on $(0, \delta_*)$ (which accumulates at $0 \in B(0, \delta_*)$), so $H = H_1$ on $B(0, \delta_*)$ by the holomorphic identity theorem. In particular, $z(w) = -w / H(w)$ is holomorphic on $B(0, \delta_*)$ with $z(0) = 0$, $z'(0) = -m_1^{-1} \neq 0$, $|z(w) y| \le 1 / 2$ for $y \in [a, b]$, and $\psi_\nu(z(w)) = -w$. Choose $\rho \in (0, \delta_* / 2)$ so small that $z$ maps a neighborhood of $\overline{B(0, \rho)}$ biholomorphically onto a star-shaped open neighborhood of $0$ with positively oriented boundary curve $\gamma = z \circ \sigma_\rho$ ($\sigma_\rho(\theta) = \rho e^{i \theta}$) having winding number $+1$ around $0$ (since $z(w) = w g(w)$ with $g(w) = -1 / H(w)$ satisfying $\mathrm{Re}(-g(w)) > 0$, hence lying in a slit plane and admitting a continuous logarithm).
+
+Fix $k \ge 1$. Uniform convergence of $\psi_\nu(\zeta) = \sum_{n=1}^\infty m_n \zeta^n$ on $\gamma$ and Cauchy's integral formula give
+
+\begin{equation}\label{eq:54}
+m_k = \frac{1}{2 \pi i} \oint_\gamma \frac{\psi_\nu(\zeta)}{\zeta^{k + 1}}\,d\zeta = \frac{1}{2 \pi i} \oint_{|w| = \rho} \frac{-w}{z(w)^{k + 1}}\,z'(w)\,dw.
+\end{equation}
+
+Since $(d / dw)(z(w)^{-k}) = -k z(w)^{-(k + 1)} z'(w)$, integrating by parts around the closed circle $|w| = \rho$ removes $z'(w)$ and substitutes $z(w)^{-k} = (-1)^k w^{-k} H(w)^k$:
+
+\begin{equation}\label{eq:55}
+m_k = \frac{1}{k} \cdot \frac{1}{2 \pi i} \oint_{|w| = \rho} \frac{-1}{z(w)^k}\,dw
+= \frac{(-1)^{k - 1}}{k} \cdot \frac{1}{2 \pi i} \oint_{|w| = \rho} \frac{H(w)^k}{w^k}\,dw
+= \frac{(-1)^{k - 1}}{k\,(k - 1)!}\left.\frac{d^{k - 1}}{dw^{k - 1}}\bigl(H(w)^k\bigr)\right|_{w = 0},
+\end{equation}
+
+proving \eqref{eq:14} since $m_k \in \mathbb{R}$. Finally, because $w \mapsto H(w)^k$ is holomorphic on the entire larger disk $B(0, \delta)$, Cauchy's derivative formula holds on every circle $|w| = r$ with $0 < r < \delta$:
+
+\begin{equation}\label{eq:56}
+\left|\frac{1}{(k - 1)!}\left.\frac{d^{k - 1}}{dw^{k - 1}}\bigl(H(w)^k\bigr)\right|_{w = 0}\right| = \left|\frac{1}{2 \pi i} \oint_{|w| = r} \frac{H(w)^k}{w^k}\,dw\right| \le r \cdot \frac{M^k}{r^k},
+\end{equation}
+
+whenever $\sup_{|w| = r} |H(w)| \le M$, so $m_k \le (r / k) (M / r)^k$.
+\end{proof}
+
+\subsection{Hadamard Exponential Moments and Closed-Form Raney Evaluation}
+
+To evaluate the leading and $1 / N$ terms arising when $h_{\nu_N}(u)^s$ is expanded in the rescaled variable $r = v s N u$, set $e_{q, j} = (-1)^{j - q} / (j - q)!$ if $j \ge q$ and $e_{q, j} = 0$ if $j < q$ (the $j$-th Maclaurin coefficient of $r^q e^{-r}$).
+
+\begin{proposition}[Hadamard Exponential Gamma Identity and Exact Raney Moments]\label{pro:3.1}
+\leavevmode
+\begin{enumerate}
+\item For all integers $k, q \ge 0$ and every real $s \in (k, k + 1)$,
+\begin{equation}\label{eq:57}
+\frac{\sin(\pi s)}{\pi s}\left[\int_0^1 r^{-s}\Bigl(r^q e^{-r} - \sum_{j=0}^{k-1} e_{q, j} r^j\Bigr)\,dr + \int_1^\infty r^{q - s} e^{-r}\,dr + \sum_{j=0}^{k-1} \frac{e_{q, j}}{j + 1 - s}\right] = \frac{\prod_{i=0}^{q-1} (i + 1 - s)}{\Gamma(s + 1)}.
+\end{equation}
+\item For every integer $N \ge 0$ and every $s \in (0, 1)$, $(\sin(\pi s) / (\pi s)) \int_0^1 u^{-s} (1 - u)^{(N + 1) s}\,du = \Gamma((N + 1) s + 1) / (\Gamma(s + 1) \Gamma(N s + 2))$ (compare~\cite{HM13,PMZ13}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:1} Denote the bracketed quantity in \eqref{eq:57} by $\mathcal{I}_k(q, s)$. When $q \ge k$, all coefficients $e_{q, j}$ ($j < k$) vanish and $q - s > k - (k + 1) = -1$, so $\mathcal{I}_k(q, s) = \int_0^\infty r^{(q + 1 - s) - 1} e^{-r}\,dr = \Gamma(q + 1 - s)$. When $0 \le q < k$, write $F(r) = r^q e^{-r} - \sum_{j=0}^{k-1} e_{q, j} r^j$. Since $F(0) = 0$ and $F(r) = O(r^k)$ as $r \to 0^+$, integrating by parts on $(0, 1)$ with $r^{-s} = (r^{1 - s} / (1 - s))'$ (note $1 - s \neq 0$ and $r^{1 - s} F(r) = O(r^{k + 1 - s}) \to 0$ as $r \to 0^+$) gives
+
+\begin{equation}\label{eq:58}
+\int_0^1 r^{-s} F(r)\,dr = \frac{e^{-1} - \sum_{j=0}^{k-1} e_{q, j}}{1 - s} - \frac{1}{1 - s} \int_0^1 r^{1 - s} F'(r)\,dr,
+\end{equation}
+
+and on $[1, \infty)$ the same integration by parts produces the identity $\int_1^\infty r^{q - s} e^{-r}\,dr = -e^{-1} / (1 - s) - (1 - s)^{-1} \int_1^\infty r^{1 - s} (r^q e^{-r})'\,dr$. Cancelling $e^{-1} / (1 - s)$, combining $\sum_{j=0}^{k-1} e_{q, j} (1 / (j + 1 - s) - 1 / (1 - s)) = -(1 - s)^{-1} \sum_{j=1}^{k-1} j e_{q, j} / (j + 1 - s)$, and inserting $(r^q e^{-r})' = q r^{q - 1} e^{-r} - r^q e^{-r}$ (with Maclaurin coefficients $j e_{q, j} = q e_{q - 1, j - 1} - e_{q, j - 1}$) reduces the index $k$ to $k - 1$:
+
+\begin{equation}\label{eq:59}
+\mathcal{I}_k(q, s) = \frac{1}{1 - s}\bigl(\mathcal{I}_{k-1}(q, s - 1) - q\,\mathcal{I}_{k-1}(q - 1, s - 1)\bigr) \qquad (k \ge 1),
+\end{equation}
+
+with the second term absent when $q = 0$. Inducting on $k \ge 0$ immediately yields $\mathcal{I}_k(q, s) = (\prod_{i=0}^{q-1} (i + 1 - s)) \mathcal{I}_0(0, s - k)$ with $\mathcal{I}_0(0, s - k) = \Gamma(1 - (s - k))$, and since $\Gamma(1 - s)$ satisfies the functional equation $\Gamma(1 - (s - k)) = (\prod_{l=0}^{k-1} (1 + l - s)) \Gamma(1 - s)$, direct verification gives $\mathcal{I}_k(q, s) = (\prod_{i=0}^{q-1} (i + 1 - s)) \Gamma(1 - s)$ for all $k, q \ge 0$: for $q = 0$, \eqref{eq:59} gives $\mathcal{I}_k(0, s) = (1 - s)^{-1} \mathcal{I}_{k-1}(0, s - 1) = (1 - s)^{-1} \Gamma(2 - s) = \Gamma(1 - s)$, and for $q \ge 1$, \eqref{eq:59} gives $\mathcal{I}_k(q, s) = (1 - s)^{-1} [\prod_{i=0}^{q-1} (i + 2 - s) - q \prod_{i=0}^{q-2} (i + 2 - s)] \Gamma(2 - s) = (\prod_{i=0}^{q-1} (i + 1 - s)) \Gamma(1 - s)$ because $(q + 1 - s) - q = 1 - s$. Finally, Euler's reflection formula gives $(\sin(\pi s) / (\pi s)) \Gamma(1 - s) = (\pi s / \sin(\pi s))^{-1} \Gamma(1 - s) = (s \Gamma(s) \Gamma(1 - s))^{-1} \Gamma(1 - s) = 1 / \Gamma(s + 1)$, proving \eqref{eq:57}.
+
+\eqref{eq:2} For $s \in (0, 1)$, the Beta integral equals $\Gamma(1 - s) \Gamma((N + 1) s + 1) / \Gamma(N s + 2)$; multiplying by $\sin(\pi s) / (\pi s) = (\Gamma(1 - s) \Gamma(s + 1))^{-1}$ cancels $\Gamma(1 - s)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:1.3}: Unified Second-Order Expansion Across All $s > 0$ and $p > 0$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.3}]
+Because the second bound in Theorem~\ref{thm:1.3}(1) is simply the first bound applied to $(X_i^{-1})$ with positive-square law $\mu^{-1}$ (which is also non-Dirac and compactly supported on $(0, \infty)$ by Proposition~\ref{pro:2.1}(2)), it suffices to prove \eqref{eq:17} for a fixed non-Dirac measure $\mu$ with $\mu([a, b]) = 1$ ($0 < a < b$), first moment $m > 0$, normalized variance $v > 0$, and second logarithmic $S$-transform coefficient $\gamma_2 = \gamma_2(\mu)$. Let $\delta_0 \in (0, 1 / 4]$, $C_2, C_3 \ge 0$, and the holomorphic germ $G : B(0, \delta_0) \to \mathbb{C}$ be supplied by Theorem~\ref{thm:1.2} for $(a, b)$ and $\mu$. For every $N \ge 1$ and any realization $(M, \tau, (X_i))$, Corollary~\ref{cor:2.6} shows that $Y_N$ has a compactly supported unit-mean spectral law $\nu_N$ on $(0, \infty)$ whose $S$-kernel satisfies $h_{\nu_N}(u) = (1 - u) (m S_\mu(-u))^{-N}$ on $(0, 1)$, extended holomorphically to $B(0, \delta_0)$ by
+
+\begin{equation}\label{eq:60}
+H_N(w) = (1 - w)\,\exp\bigl(-N G(w)\bigr) \qquad \bigl(|w| < \delta_0\bigr),
+\end{equation}
+
+while Proposition~\ref{pro:2.1}(2) ensures $\tau(Y_N^s) = \int y^s\,d\nu_N(y)$ depends solely on $(\mu, s, N)$, with zero dependence on $(M, \tau, (X_i))$. Choose $\delta_1 \in (0, \delta_0 / 2]$ so small that $C_2 \delta_1 \le 1 / 2$ (hence $\mathrm{Re}\,G(w) \ge v (\mathrm{Re}\,w - |w|^2 / (2 \delta_1))$ and in particular $G(u) \ge (v / 2) u$ for all $u \in (0, \delta_1]$), while on $[\delta_1, 1)$ inequality \eqref{eq:15} of Theorem~\ref{thm:1.2} gives $h_{\nu_N}(u) \le (1 - u) \exp(-c_* N u) \le \exp(-c_* \delta_1 N)$ with $c_* = (a / b)^4 v > 0$.
+
+\emph{Case A: $s > 0$ is not an integer.} Let $k = \lfloor s \rfloor \ge 0$, so $s \in (k, k + 1)$. On $B(0, \delta_1)$, define the holomorphic power
+
+\begin{equation}\label{eq:61}
+F_N(w) = \exp\bigl(s \mathrm{Log}(1 - w) - s N G(w)\bigr) = \sum_{j=0}^\infty c_{N, j} w^j,
+\end{equation}
+
+which equals $h_{\nu_N}(u)^s$ for $u \in (0, \delta_1)$ and has real Taylor coefficients $c_{N, j}$. Introduce the large parameter $\Lambda = v s N > 0$ (assuming $N$ large enough that $\Lambda > 2 / \delta_1$) and rescale $w = z / \Lambda$, defining the holomorphic remainder
+
+\begin{equation}\label{eq:62}
+\Delta_N(z) = e^z F_N\Bigl(\frac{z}{\Lambda}\Bigr) - \Bigl(1 - \frac{z}{v N} - \frac{\gamma_2}{v^2 s N}\,z^2\Bigr)
+= \exp\bigl(\eta_N(z)\bigr) - 1 - \Bigl(-\frac{z}{v N} - \frac{\gamma_2}{v^2 s N}\,z^2\Bigr),
+\end{equation}
+
+where $\eta_N(z) = s \mathrm{Log}(1 - z / \Lambda) - s N (G(z / \Lambda) - v z / \Lambda)$. By \eqref{eq:16} and $|\mathrm{Log}(1 - w) + w| \le |w|^2$ ($|w| \le 1 / 2$), whenever $|z| \le \delta_1 \Lambda$ one has
+
+\begin{equation}\label{eq:63}
+\Bigl|\eta_N(z) - \Bigl(-\frac{z}{v N} - \frac{\gamma_2}{v^2 s N}\,z^2\Bigr)\Bigr|
+\le \frac{s |z|^2}{\Lambda^2} + \frac{s N C_3 v |z|^3}{\Lambda^3} = \frac{1}{N^2}\Bigl(\frac{|z|^2}{v^2 s} + \frac{C_3 |z|^3}{v^2 s^2}\Bigr).
+\end{equation}
+
+In addition, for real $r \in (0, \delta_1 \Lambda]$, $s \ln(1 - r / \Lambda) \le 0$ while $-s N (G(r / \Lambda) - v r / \Lambda) \le s N C_2 v (r / \Lambda)^2 \le r / 2$ (as $C_2 r / \Lambda \le C_2 \delta_1 \le 1 / 2$), yielding the sub-exponential bound $|\Delta_N(r)| \le K_1 N^{-2} (r^2 + r^3 + r^4) e^{r / 2}$ for all $r \in (0, \delta_1 \Lambda]$, where $K_1$ depends only on $(\mu, s)$ (splitting at $r \le N^{1/3}$, where $|\eta_N(r)|$ is uniformly bounded and $|e^\eta - 1 - \eta_1| \le |\eta - \eta_1| e^{|\eta|} + (1 / 2) |\eta_1|^2 e^{|\eta|}$, and $r > N^{1/3}$, where $e^{-r/2} r^4 \le K_1' N^{-2}$ is absorbed directly into $e^{-r} \Delta_N(r) = O(N^{-2} (1 + r^4) e^{-r/2})$). More precisely, set
+
+\begin{equation}\label{eq:64}
+R_N(z) = e^{-z} \Delta_N(z) = F_N\Bigl(\frac{z}{\Lambda}\Bigr) - e^{-z}\Bigl(1 - \frac{z}{v N} - \frac{\gamma_2}{v^2 s N}\,z^2\Bigr) = \sum_{j=0}^\infty d_{N, j} z^j.
+\end{equation}
+
+\begin{enumerate}
+\item \emph{Pointwise bound on $[1, \delta_1 \Lambda]$:} For $r \in [1, \delta_1 \Lambda]$, separating $r \le N^{1/3}$ (using \eqref{eq:63}) and $N^{1/3} < r \le \delta_1 \Lambda$ (using $e^{-r} e^{r/2} = e^{-r/2} = e^{-r/4} e^{-r/4}$ with $e^{-r/4} \le K_2 N^{-2}$ for $r > N^{1/3}$) yields $|R_N(r)| \le K_3 N^{-2} r^4 e^{-r/4}$, so $\int_1^{\delta_1 \Lambda} r^{-s} |R_N(r)|\,dr \le K_4 N^{-2}$.
+\item \emph{Holomorphic Cauchy bound on $|z| \le 2$:} For $|z| \le 2$ (and $N$ large so $2 \le \delta_1 \Lambda$), \eqref{eq:63} immediately yields $|R_N(z)| \le K_5 N^{-2}$. By Cauchy's estimate on the circle $|z| = 2$, the Maclaurin coefficients satisfy $|d_{N, j}| \le K_5 N^{-2} 2^{-j}$ for every $j \ge 0$, and for every $r \in (0, 1]$, $|R_N(r) - \sum_{j=0}^{k-1} d_{N, j} r^j| \le \sum_{j=k}^\infty |d_{N, j}| r^j \le 2 K_5 N^{-2} 2^{-k} r^k$. Using $\int_0^1 r^{k - s}\,dr = (k + 1 - s)^{-1}$, we obtain $\int_0^1 r^{-s} |R_N(r) - \sum_{j=0}^{k-1} d_{N, j} r^j|\,dr \le K_6 N^{-2}$ together with $|\sum_{j=0}^{k-1} d_{N, j} / (j + 1 - s)| \le K_7 N^{-2}$.
+\item \emph{Exponentially small tails:} On $[\delta_1 \Lambda, \infty)$, the model tail $\int_{\delta_1 \Lambda}^\infty r^{q - s} e^{-r}\,dr$ ($q \in \{0, 1, 2\}$) is $O(e^{-\delta_1 \Lambda / 2}) = O(N^{-2})$, and on the outer interval $[\delta_1, 1)$ one has $\Lambda^{1 - s} \int_{\delta_1}^1 u^{-s} h_{\nu_N}(u)^s\,du \le \Lambda^{1 - s} \delta_1^{-s} e^{-c_* \delta_1 s N} = O(N^{-2})$.
+\end{enumerate}
+
+Applying Theorem~\ref{thm:1.1}(1) to $\nu_N$ with $c_{N, j}$, changing variables $u = r / \Lambda$ (note $u^{-s}\,du = \Lambda^{s - 1} r^{-s}\,dr$ and $c_{N, j} = \Lambda^j (e_{0, j} - (v N)^{-1} e_{1, j} - (\gamma_2 / (v^2 s N)) e_{2, j} + d_{N, j})$), splitting the integral into $(0, 1)$, $[1, \delta_1 \Lambda]$, and $[\delta_1 \Lambda, \Lambda)$, and evaluating the $q = 0, 1, 2$ model terms via Proposition~\ref{pro:3.1}(1) gives
+
+\begin{equation}\label{eq:65}
+\begin{aligned}
+\Lambda^{1 - s} \tau(Y_N^s) &= \frac{1}{\Gamma(s + 1)}\left[1 - \frac{1 - s}{v N} - \frac{\gamma_2\,(1 - s)(2 - s)}{v^2 s N}\right] + O_{\mu, s}(N^{-2}) \\
+&= \frac{1}{\Gamma(s + 1)}\left[1 + \frac{c_1(s; \mu)}{N} + O_{\mu, s}(N^{-2})\right],
+\end{aligned}
+\end{equation}
+
+since $-(1 - s) / v - \gamma_2 (1 - s)(2 - s) / (v^2 s) = (s - 1)(v^{-1} + (2 - s) \gamma_2 / (v^2 s)) = c_1(s; \mu)$. Taking logarithms via $\ln(1 + \xi) = \xi + O(\xi^2)$ yields \eqref{eq:17} for every non-integer $s > 0$.
+
+\emph{Case B: $s = k \in \mathbb{N}$ is a positive integer.} For $k = 1$, $\tau(Y_N) = 1$ (Corollary~\ref{cor:2.6}), $(1 - 1) \ln(v N) - \ln \Gamma(2) = 0$, and $c_1(1; \mu) = 0$, so the left-hand side of \eqref{eq:17} is identically $0$. For $k \ge 2$, Theorem~\ref{thm:1.1}(2) applied to $H_N$ in \eqref{eq:60} expresses $\tau(Y_N^k)$ as $(-1)^{k - 1} / k$ times the coefficient of $w^{k - 1}$ in $F_N(w) = H_N(w)^k$. Rescaling $w = z / \Lambda$ with $\Lambda = v k N$ multiplies the $z^{k - 1}$ coefficient by $\Lambda^{k - 1}$, so Cauchy's integral formula on $|z| = 1$ (for $N$ large so $1 < \delta_1 \Lambda$) gives
+
+\begin{equation}\label{eq:66}
+\Lambda^{1 - k} \tau(Y_N^k) = \frac{(-1)^{k - 1}}{k} \cdot \frac{1}{2 \pi i} \oint_{|z| = 1} \frac{F_N(z / \Lambda)}{z^k}\,dz.
+\end{equation}
+
+Insert the decomposition \eqref{eq:64}: the coefficient of $z^{k - 1}$ in $e^{-z} (1 - z / (v N) - (\gamma_2 / (v^2 k N)) z^2)$ equals
+
+\begin{equation}\label{eq:67}
+\frac{(-1)^{k - 1}}{(k - 1)!} - \frac{1}{v N} \cdot \frac{(-1)^{k - 2}}{(k - 2)!} - \frac{\gamma_2}{v^2 k N} \cdot \frac{(-1)^{k - 3}}{(k - 3)!}
+= \frac{(-1)^{k - 1}}{(k - 1)!}\left[1 + \frac{k - 1}{v N} + \frac{\gamma_2\,(k - 1)(2 - k)}{v^2 k N}\right],
+\end{equation}
+
+where the third term is absent for $k = 2$ (and $(2 - k) = 0$ vanishes automatically at $k = 2$), while $|(2 \pi i)^{-1} \oint_{|z| = 1} R_N(z) z^{-k}\,dz| \le \sup_{|z| = 1} |R_N(z)| \le K_5 N^{-2}$. Multiplying by $(-1)^{k - 1} / k$ produces $\Gamma(k + 1)^{-1} (1 + c_1(k; \mu) / N + O_{\mu, k}(N^{-2}))$, identical to \eqref{eq:65}, and taking logarithms establishes \eqref{eq:17} for all positive integers as well.
+
+\emph{Part 2.} Fix $p > 0$ and put $s = p / 2 > 0$. By Proposition~\ref{pro:2.1}(2)--(3) and homogeneity of functional calculus, $\tau(|A_N|^p) = m^{N p / 2} \tau(Y_N^{p/2})$ and $\tau(|A_N^{-1}|^p) = (m')^{N p / 2} \tau((Y_N')^{p/2})$, so
+
+\begin{equation}\label{eq:68}
+C_p(A_N) = \frac{N}{4} \ln(m m') + \frac{1}{2 p}\bigl(\ln \tau(Y_N^{p/2}) + \ln \tau((Y_N')^{p/2})\bigr)
+= N C_2(X_0) + \frac{1}{2 p}\bigl(\ln \tau(Y_N^{p/2}) + \ln \tau((Y_N')^{p/2})\bigr).
+\end{equation}
+
+Adding the two inequalities in \eqref{eq:17} at $s = p / 2$ and noting $((p / 2 - 1) / (2 p)) (\ln(v p N / 2) + \ln(v' p N / 2)) = (1 / 2 - 1 / p) \ln N + ((p / 2 - 1) / (2 p)) \ln(v v' p^2 / 4)$ yields \eqref{eq:18} directly, and hence both limits \eqref{eq:7} and \eqref{eq:8} as $N \to \infty$. The boundary behavior of $\kappa_p$ is proved in Proposition~\ref{pro:4.1} below.
+\end{proof}
+
+\section{Non-Identical Products (Open Problem 5.9(2)) and the Lambert-$W$ Scaling Limit}
+
+\subsection{Special Values, Stirling Limit of $\kappa_p$, and the Uniform Benchmark}
+
+\begin{proposition}[Asymptotics of $\kappa_p$ and Exact Benchmark Parameters]\label{pro:4.1}
+\leavevmode
+\begin{enumerate}
+\item For all $v, v' > 0$, one has $\kappa_2 = 0$, $\lim_{p \to \infty} \kappa_p = 1 / 2 + (1 / 4) \ln(v v')$, and $\lim_{p \to 0^+} (p \kappa_p + (1 / 2) \ln(v v' p^2 / 4)) = 0$.
+\item For the benchmark law $X = U D$ of~\cite{NN26} (Section 5.8, p. 59) with $U$ Haar unitary $*$-free from $D \sim \mathrm{Unif}[1, 3]$ (so $\mu$ is the law of $D^2$ on $[1, 9]$), one has the exact rational values $m = 13 / 3$, $v = 244 / 845$, and $\gamma_2(\mu) = 362008 / 4998175$ (together with $m' = 1 / 3$, $v' = 4 / 9$, and $\gamma_2(\mu^{-1}) = -8 / 135$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:1} At $p = 2$, $p / 2 - 1 = 0$ and $\Gamma(2) = 1$, so $\kappa_2 = 0$. Setting $s = p / 2$, rewrite \eqref{eq:9} as
+
+\begin{equation}\label{eq:69}
+\kappa_{2 s} = \frac{s - 1}{4 s} \ln(v v') + \frac{1}{2 s}\bigl((s - 1) \ln s - \ln \Gamma(s + 1)\bigr).
+\end{equation}
+
+For $s \to \infty$, let $n = \lfloor s \rfloor \ge 1$; monotonicity of $\Gamma$ on $[2, \infty)$ gives $\ln(n!) \le \ln \Gamma(s + 1) \le \ln((n + 1)!)$, while comparing $\sum_{j=1}^n \ln j$ with $\int_1^n \ln x\,dx = n \ln n - n + 1$ yields $\ln(n!) = n \ln n - n + O(\ln(n + 1))$, whence $\ln \Gamma(s + 1) = s \ln s - s + O(\ln s)$ and $((s - 1) \ln s - \ln \Gamma(s + 1)) / (2 s) = (s + O(\ln s)) / (2 s) \to 1 / 2$; hence $\kappa_p \to (1 / 4) \ln(v v') + 1 / 2$. As $p \to 0^+$, $p \kappa_p + (1 / 2) \ln(v v' p^2 / 4) = (p / 4) \ln(v v' p^2 / 4) - \ln \Gamma(1 + p / 2) \to 0 - \ln \Gamma(1) = 0$ by $p \ln p \to 0$ and continuity of $\Gamma$ at $1$.
+
+\eqref{eq:2} Evaluating $(1 / 2) \int_1^3 x^{2 q}\,dx = (3^{2 q + 1} - 1) / (2 (2 q + 1))$ for $q = 1, 2, 3$ yields $m = 13 / 3$, normalized second moment $(121 / 5) / (13 / 3)^2 = 1089 / 845$ (so $v = 244 / 845$), and normalized third moment $(1093 / 7) / (13 / 3)^3 = 29511 / 15379$, hence $\mu_3 = 29511 / 15379 - 3 (1089 / 845) + 2 = 4048 / 76895$ and $\gamma_2(\mu) = (3 / 2) (244 / 845)^2 - 4048 / 76895 = 362008 / 4998175$. For $q = -1, -2, -3$, $(1 / 2) \int_1^3 x^{2 q}\,dx$ yields $m' = 1 / 3$, $m_2' = (13 / 81) / (1 / 9) = 13 / 9$ (so $v' = 4 / 9$), and $m_3' = (121 / 1215) / (1 / 27) = 121 / 45$, hence $\mu_3' = 16 / 45$ and $\gamma_2(\mu^{-1}) = (3 / 2) (16 / 81) - 16 / 45 = -8 / 135$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:1.4}: Resolution of Section 5.9, Open Problem (2)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.4}]
+Fix $0 < a \le b$ and let $\delta_0 \in (0, 1 / 4]$ and $C_2 \ge 0$ be the uniform constants of Theorem~\ref{thm:1.2} for $[a, b]$. Set $\delta_1 = \min(\delta_0 / 2, (2 (C_2 + 1))^{-1}) > 0$ and $\alpha_0 = (a / b)^4 > 0$, $\beta_0 = (b / a)^4 \ge 1$. For any $*$-free sequence $(X_i)_{i \ge 0}$ with positive-square laws $\mu_i$ supported on $[a, b]$ and any $N \ge 1$, Corollary~\ref{cor:2.6} gives a compactly supported unit-mean law $\nu_N$ for $Y_N$ whose $S$-kernel satisfies $h_{\nu_N}(u) = (1 - u) \prod_{i=0}^{N-1} (m_i S_{\mu_i}(-u))^{-1}$ on $(0, 1)$, with the global covariance sandwich from \eqref{eq:15}
+
+\begin{equation}\label{eq:70}
+(1 - u)\,e^{-\beta_0 V_N u} \le h_{\nu_N}(u) \le (1 - u)\,e^{-\alpha_0 V_N u} \qquad \bigl(0 < u < 1\bigr),
+\end{equation}
+
+and the holomorphic extension $H_N(w) = (1 - w) \exp(-G_N(w))$ on $B(0, \delta_0)$, where $G_N(w) = \sum_{i=0}^{N-1} G_i(w)$ satisfies the cumulative quadratic bound
+
+\begin{equation}\label{eq:71}
+\bigl|G_N(w) - V_N w\bigr| \le \sum_{i=0}^{N-1} C_2 v_i |w|^2 = C_2 V_N |w|^2 \qquad \bigl(|w| < \delta_0\bigr).
+\end{equation}
+
+\emph{Step 1 (Part 3).} Fix $s > 0$. If $s = 1$, $\ln \tau(Y_N) = 0$ and $(s - 1) \ln(s V_N) - \ln \Gamma(2) = 0$, so \eqref{eq:23} holds with $V_0 = 1$ and $C = 0$. For $s \neq 1$, repeat the rescaled analysis of Theorem~\ref{thm:1.3} with $\Lambda = s V_N$ (replacing the $O(N^{-2})$ second-order decomposition by the first-order comparison $\widetilde{R}_N(z) = F_N(z / \Lambda) - e^{-z}$, where $F_N(w) = \exp(s \mathrm{Log}(1 - w) - s G_N(w))$). By \eqref{eq:71}, for $|z| \le \delta_1 \Lambda$ and $V_N \ge V_0(a, b, s)$ sufficiently large (so $\Lambda \ge 4 / \delta_1$), $|\widetilde{\eta}_N(z)| = |s \mathrm{Log}(1 - z / \Lambda) - s (G_N(z / \Lambda) - V_N z / \Lambda)| \le V_N^{-1} (2 |z| + (C_2 / s) |z|^2)$, while for real $r \in (0, \delta_1 \Lambda]$, $\widetilde{\eta}_N(r) \le s C_2 V_N (r / \Lambda)^2 \le r / 2$ since $C_2 \delta_1 \le 1 / 2$. Consequently:
+
+\begin{itemize}
+\item When $s \in (k, k + 1)$ ($k \in \mathbb{N}$), $|\widetilde{R}_N(z)| \le C' V_N^{-1}$ on $|z| \le 2$ (controlling the $(0, 1)$ integral and the $k$ finite-part pole terms by $O(V_N^{-1})$ via Cauchy's estimate on $|z| = 2$), $|\widetilde{R}_N(r)| \le C'' V_N^{-1} (r + r^2) e^{-r/4}$ on $[1, \delta_1 \Lambda]$ (controlling $\int_1^{\delta_1 \Lambda} r^{-s} |\widetilde{R}_N(r)|\,dr \le C''' V_N^{-1}$), and on $[\delta_1, 1)$ the upper bound in \eqref{eq:70} yields $\Lambda^{1 - s} \int_{\delta_1}^1 u^{-s} h_{\nu_N}(u)^s\,du \le \Lambda^{1 - s} \delta_1^{-s} e^{-\alpha_0 \delta_1 s V_N} = O(V_N^{-1})$. Theorem~\ref{thm:1.1}(1) and Proposition~\ref{pro:3.1}(1) (for $q = 0$) thus give $\Lambda^{1 - s} \tau(Y_N^s) = \Gamma(s + 1)^{-1} (1 + O_{a, b, s}(V_N^{-1}))$, and taking logarithms yields \eqref{eq:23}.
+\item When $s = k \ge 2$ is an integer, Theorem~\ref{thm:1.1}(2) and Cauchy's integral formula on $|z| = 1$ give $\Lambda^{1 - k} \tau(Y_N^k) = ((-1)^{k - 1} / k) [(-1)^{k - 1} / (k - 1)! + (2 \pi i)^{-1} \oint_{|z| = 1} \widetilde{R}_N(z) z^{-k}\,dz] = (k!)^{-1} (1 + O_{a, b, k}(V_N^{-1}))$, again yielding \eqref{eq:23}.
+\end{itemize}
+Notice that all constants depend solely on $(a, b, s)$, with no dependence on $N$ or on the individual laws $\mu_i$. When $V_N \to \infty$, Theorem~\ref{thm:1.2}(1) implies $V_N' \ge (a / b)^4 V_N \to \infty$ while $\mu_i^{-1}([b^{-1}, a^{-1}]) = 1$; combining \eqref{eq:23} for $Y_N$ and $Y_N'$ at $s = p / 2$ with Proposition~\ref{pro:2.2} gives $C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i) - \kappa_p(V_N, V_N') = O_{a, b, p}(V_N^{-1}) \to 0$.
+
+\emph{Step 2 (Part 1).} Fix $s > 0$, and let $V_0, C$ be given by Part 3. Whenever $V_N \ge V_0$, one has $|\ln(s V_N) - \ln(1 + V_N)| \le |\ln s| + \ln(1 + V_0^{-1})$, so \eqref{eq:23} gives $|\ln \tau(Y_N^s) - (s - 1) \ln(1 + V_N)| \le C / V_0 + |s - 1| (|\ln s| + \ln(1 + V_0^{-1})) + |\ln \Gamma(s + 1)|$. Whenever $0 \le V_N < V_0$, $|(s - 1) \ln(1 + V_N)| \le |s - 1| \ln(1 + V_0)$, so it remains only to bound $|\ln \tau(Y_N^s)|$ uniformly for $0 \le V_N < V_0$:
+
+\begin{itemize}
+\item If $0 < s < 1$, Theorem~\ref{thm:1.1}(1) ($k = 0$) and the lower bound in \eqref{eq:70} yield $\tau(Y_N^s) \ge (\sin(\pi s) / (\pi s)) e^{-\beta_0 s V_0} \int_0^1 u^{-s} (1 - u)^s\,du = e^{-\beta_0 s V_0} > 0$, while $\tau(Y_N^s) \le (\tau(Y_N))^s = 1$ (since $y^s \le 1 + s (y - 1)$ for $y > 0$).
+\item If $s = 1$, $\tau(Y_N) = 1$.
+\item If $s > 1$, convexity of $y \mapsto y^s$ gives $\tau(Y_N^s) \ge (\tau(Y_N))^s = 1$. For the upper bound, choose an integer $k \ge \max(2, \lceil s \rceil)$; then $y^s \le 1 + y^k$ for all $y \ge 0$, so $\tau(Y_N^s) \le 1 + \tau(Y_N^k)$. Applying the Cauchy bound of Theorem~\ref{thm:1.1}(2) to $H_N$ at $r = \delta_1 \in (0, \delta_0)$, where $|H_N(w)| \le (1 + \delta_1) \exp(V_0 (\delta_1 + C_2 \delta_1^2)) = M_0$ on $|w| = \delta_1$, yields $\tau(Y_N^k) \le (\delta_1 / k) (M_0 / \delta_1)^k$, a finite constant depending only on $(a, b, s)$.
+\end{itemize}
+Taking the maximum of the two regimes proves \eqref{eq:20}. Next, for any $p > 0$, Proposition~\ref{pro:2.2} gives $C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i) = (2 p)^{-1} (\ln \tau(Y_N^{p/2}) + \ln \tau((Y_N')^{p/2}))$. Applying \eqref{eq:20} at $s = p / 2$ to $Y_N$ on $[a, b]$ and to $Y_N'$ on $[b^{-1}, a^{-1}]$ establishes \eqref{eq:21} with $K_0 = (K(a, b, p / 2) + K(b^{-1}, a^{-1}, p / 2)) / (2 p)$. Finally, since $0 \le v_i \le ((b - a) / a)^2 = B_0$ and $0 \le v_i' \le B_0$ for all $i$ by Theorem~\ref{thm:1.2}(1), for every $N \ge 1$ one has $1 \le 1 + V_N \le (1 + B_0) N$ and $1 \le 1 + V_N' \le (1 + B_0) N$, whence $0 \le \ln((1 + V_N)(1 + V_N')) \le 2 \ln N + 2 \ln(1 + B_0)$. Noting $|(p - 2) / (4 p)| \cdot 2 = |1 / 2 - 1 / p|$, \eqref{eq:21} implies \eqref{eq:22} with $K_1 = K_0 + |1 / 2 - 1 / p| \ln(1 + B_0)$.
+
+\emph{Step 3 (Part 2).} Fix $p > 0$ with $p \neq 2$, so $(p - 2) / (4 p) \neq 0$. Since $v_i \ge 0$ and $v_i' \ge 0$, $\sum_i v_i < \infty$ holds if and only if $\sup_{N \ge 1} V_N < \infty$, which by $(a / b)^4 V_N \le V_N' \le (b / a)^4 V_N$ (Theorem~\ref{thm:1.2}(1)) holds if and only if $\sup_{N \ge 1} \ln((1 + V_N)(1 + V_N')) < \infty$, hence by \eqref{eq:21} if and only if $\sup_{N \ge 1} |C_p(A_N) - \sum_{i=0}^{N-1} C_2(X_i)| < \infty$. Similarly, Proposition~\ref{pro:2.1}(3) and Theorem~\ref{thm:1.2}(1) give $(1 / 4) (a / b)^3 v_i \le C_2(X_i) \le (1 / 4) (b / a)^2 v_i$ for every $i \ge 0$, proving $\sum_i v_i < \infty \iff \sum_i C_2(X_i) < \infty$. Finally, if $\sum_i v_i < \infty$, then both $\sum_{i < N} C_2(X_i)$ and $|C_p(A_N) - \sum_{i < N} C_2(X_i)|$ are uniformly bounded, so $\sup_{N \ge 1} C_p(A_N) < \infty$. Conversely, if $\sum_i v_i = \infty$, then $V_N \to \infty$ as $N \to \infty$, and using $C_2(X_i) \ge c_0 v_i$ with $c_0 = (1 / 4) (a / b)^3 > 0$ together with $V_N' \le (b / a)^4 V_N$ in \eqref{eq:21} gives
+
+\begin{equation}\label{eq:72}
+C_p(A_N) \ge c_0 V_N - \Bigl|\frac{p - 2}{2 p}\Bigr| \ln\bigl(1 + (b / a)^4 V_N\bigr) - K_0 \longrightarrow +\infty \qquad (N \to \infty),
+\end{equation}
+
+because linear growth $c_0 V_N$ dominates $\ln(1 + (b / a)^4 V_N)$; thus $\sup_{N \ge 1} C_p(A_N) < \infty$ implies $\sum_i v_i < \infty$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:1.5}: The Lambert-$W$ Density, Mellin Identity, and Spectral Edge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.5}]
+Consider first $x(\theta) = (\sin \theta / \theta) \exp(\theta \cot \theta)$ on $(0, \pi)$, where $x(\theta) > 0$. Differentiating $\ln x(\theta) = \ln \sin \theta - \ln \theta + \theta \cot \theta$ gives
+
+\begin{equation}\label{eq:73}
+\frac{d}{d\theta} \ln x(\theta) = 2 \cot \theta - \frac{1}{\theta} - \frac{\theta}{\sin^2 \theta} = -\frac{(\theta - \sin \theta \cos \theta)^2 + \sin^4 \theta}{\theta \sin^2 \theta}.
+\end{equation}
+
+Writing $\Phi(\theta) = \theta^2 - 2 \theta \sin \theta \cos \theta + \sin^2 \theta = (\theta - \sin \theta \cos \theta)^2 + \sin^2 \theta (1 - \cos^2 \theta) = (\theta - \sin \theta \cos \theta)^2 + \sin^4 \theta$, one has $\Phi(\theta) > 0$ for all $\theta \in (0, \pi)$ since $\sin \theta > 0$. Hence $x'(\theta) = -x(\theta) \Phi(\theta) / (\theta \sin^2 \theta) < 0$ for every $\theta \in (0, \pi)$, proving strict decrease.
+
+As $\theta \to 0^+$, $\sin \theta / \theta = 1 - \theta^2 / 6 + O(\theta^4)$ and $\theta \cot \theta = 1 - \theta^2 / 3 + O(\theta^4)$, so
+
+\begin{equation}\label{eq:74}
+\ln x(\theta) = 1 - \frac{\theta^2}{2} + O(\theta^4), \qquad x(\theta) = e\Bigl(1 - \frac{\theta^2}{2} + O(\theta^4)\Bigr) \longrightarrow e.
+\end{equation}
+
+As $\theta \to \pi^-$, set $\varphi = \pi - \theta \to 0^+$; then $\sin \theta = \sin \varphi$ and $\cos \theta = -\cos \varphi$, so
+
+\begin{equation}\label{eq:75}
+\ln\frac{1}{x(\pi - \varphi)} = \frac{(\pi - \varphi) \cos \varphi}{\sin \varphi} - \ln\frac{\sin \varphi}{\pi - \varphi} = \frac{\pi}{\varphi} + \ln\frac{\pi}{\varphi} - 1 + O(\varphi) \longrightarrow +\infty,
+\end{equation}
+
+whence $\lim_{\theta \to \pi^-} x(\theta) = 0$. Therefore $x(\theta)$ maps $(0, \pi)$ bijectively onto $(0, e)$ with smooth strictly decreasing inverse $\theta : (0, e) \to (0, \pi)$ and $\rho_\infty(x) = \theta(x) / (\pi x) > 0$ on $(0, e)$.
+
+From $\theta(x) \to \pi^-$ as $x \to 0^+$, one gets $x \rho_\infty(x) = \theta(x) / \pi \to 1$, and inserting $\varphi = \pi (1 - x \rho_\infty(x)) \to 0^+$ into \eqref{eq:75} yields
+
+\begin{equation}\label{eq:76}
+\bigl(1 - x \rho_\infty(x)\bigr) \ln\frac{1}{x} = \frac{\varphi}{\pi}\Bigl(\frac{\pi}{\varphi} + \ln\frac{\pi}{\varphi} - 1 + O(\varphi)\Bigr) = 1 + \frac{\varphi}{\pi} \ln\frac{\pi}{\varphi} + O(\varphi) \longrightarrow 1.
+\end{equation}
+
+Moreover, since $x \rho_\infty(x) \ge 1 / 2$ on $(0, x_0)$ for some $x_0 \in (0, e)$, $\int_0^e \rho_\infty(x)\,dx \ge (1 / 2) \int_0^{x_0} x^{-1}\,dx = \infty$. As $x \to e^-$, $\theta = \theta(x) \to 0^+$ satisfies $(e - x) / \theta^2 \to e / 2$ by \eqref{eq:74}, so $\theta / \sqrt{e - x} \to \sqrt{2 / e}$ and $\rho_\infty(x) / \sqrt{e - x} = (\theta / \sqrt{e - x}) / (\pi x) \to \sqrt{2} / (\pi e^{3/2})$.
+
+Next, fix any real $s > 0$. On $(0, e)$, $0 < x^s \rho_\infty(x) = x^{s - 1} (\theta(x) / \pi) \le x^{s - 1}$, which is integrable on $(0, e)$. Changing variables $x = x(\theta)$ and integrating by parts using $-x(\theta)^{s - 1} x'(\theta) = -(d / d\theta)(x(\theta)^s / s)$ gives
+
+\begin{equation}\label{eq:77}
+\begin{aligned}
+\int_0^e x^s \rho_\infty(x)\,dx &= \frac{1}{\pi} \int_0^\pi \theta\,x(\theta)^{s - 1}\bigl(-x'(\theta)\bigr)\,d\theta \\
+&= \left[-\frac{\theta\,x(\theta)^s}{\pi s}\right]_{\theta \to 0^+}^{\theta \to \pi^-} + \frac{1}{\pi s} \int_0^\pi x(\theta)^s\,d\theta = \frac{1}{\pi s} \int_0^\pi x(\theta)^s\,d\theta,
+\end{aligned}
+\end{equation}
+
+since both boundary values $\theta x(\theta)^s$ vanish at $\theta = 0^+$ (where $x(\theta) \to e$) and at $\theta = \pi^-$ (where $x(\theta) \to 0$).
+
+Next, evaluate \eqref{eq:77} for every positive integer $s = k \ge 1$ by contour integration. Consider the curve $\zeta : (0, \pi) \to \mathbb{C}$ given by $\zeta(\theta) = -\theta \cot \theta + i \theta$, which satisfies $\lim_{\theta \to 0^+} \zeta(\theta) = -1$, $\mathrm{Re}\,\zeta(\theta) \to +\infty$ as $\theta \to \pi^-$, $\mathrm{Im}\,\zeta'(\theta) = 1$, and the algebraic identity $\zeta(\theta) e^{\zeta(\theta)} = -(\theta / \sin \theta) e^{-\theta \cot \theta} (\cos \theta - i \sin \theta) e^{i \theta} = -x(\theta)^{-1} \in (-\infty, -e^{-1})$. For small $\varepsilon > 0$ (so that $R_\varepsilon = \mathrm{Re}\,\zeta(\pi - \varepsilon) > 0$), form the positively oriented (counterclockwise) simple closed contour $\Gamma_\varepsilon$ enclosing the unique pole $\zeta = 0$ by following the conjugate branch $\overline{\zeta(\theta)}$ from $\theta = 0$ through $-i \pi / 2$ to $\theta = \pi - \varepsilon$, moving vertically from $R_\varepsilon - i (\pi - \varepsilon)$ to $R_\varepsilon + i (\pi - \varepsilon)$, and returning along $\zeta(\theta)$ from $\theta = \pi - \varepsilon$ through $+i \pi / 2$ back to $-1$. Cauchy's integral formula applied to $(-\zeta)^{-k} e^{-k \zeta} = (-1)^k \zeta^{-k} e^{-k \zeta}$ yields
+
+\begin{equation}\label{eq:78}
+\frac{1}{2 \pi i} \oint_{\Gamma_\varepsilon} (-\zeta)^{-k} e^{-k \zeta}\,d\zeta = \frac{(-1)^k}{(k - 1)!}\,(-k)^{k - 1} = -\frac{k^{k - 1}}{(k - 1)!}.
+\end{equation}
+
+Along the upper and lower branches, $(-\zeta(\theta))^{-k} e^{-k \zeta(\theta)} = (-\overline{\zeta(\theta)})^{-k} e^{-k \overline{\zeta(\theta)}} = x(\theta)^k$ is real, so $\overline{\zeta'(\theta)} - \zeta'(\theta) = -2 i\,\mathrm{Im}\,\zeta'(\theta) = -2 i$, while the vertical segment at $\mathrm{Re}\,\zeta = R_\varepsilon$ contributes $O(R_\varepsilon^{-k} e^{-k R_\varepsilon}) \to 0$ as $\varepsilon \to 0^+$. Sending $\varepsilon \to 0^+$ yields
+
+\begin{equation}\label{eq:79}
+\frac{1}{\pi} \int_0^\pi x(\theta)^k\,d\theta = \lim_{\varepsilon \to 0^+} \Bigl(-\frac{1}{2 \pi i} \oint_{\Gamma_\varepsilon} (-\zeta)^{-k} e^{-k \zeta}\,d\zeta\Bigr) = \frac{k^{k - 1}}{(k - 1)!}.
+\end{equation}
+
+Dividing \eqref{eq:79} by $k$ yields $\int_0^e x^k \rho_\infty(x)\,dx = (k \pi)^{-1} \int_0^\pi x(\theta)^k\,d\theta = k^{k - 1} / k! = k^{k - 1} / \Gamma(k + 1)$ for every integer $k \ge 1$. In particular, taking $k = 1$ gives $\int_0^e x \rho_\infty(x)\,dx = 1$, so $d\sigma_\infty(x) = x \rho_\infty(x)\,dx$ is a Borel probability measure supported on $[0, e]$.
+
+Next, establish the upper spectral-edge bound and tilted weak convergence for \emph{every} faithful realization $(M, \tau, (X_i))$ satisfying the hypotheses of Theorem~\ref{thm:1.3}. Let $\nu_N$ be the unit-mean spectral law of $Y_N$ (Corollary~\ref{cor:2.6}) and $H_N(w) = (1 - w) \exp(-N G(w))$ on $B(0, \delta_0)$ (Theorem~\ref{thm:1.2}). For all $N$ large enough that $r_N = (v N)^{-1} \in (0, \delta_0 / 2)$, every $w \in \mathbb{C}$ with $|w| = r_N$ satisfies $|H_N(w)| \le (1 + r_N) \exp(N (v r_N + C_2 v r_N^2)) = M_N$ with
+
+\begin{equation}\label{eq:80}
+\frac{M_N}{r_N} = v N\,(1 + r_N)\,\exp\Bigl(1 + \frac{C_2}{v N}\Bigr) = R_N.
+\end{equation}
+
+Applying Theorem~\ref{thm:1.1}(2) at radius $r_N$ gives $\int y^k\,d\nu_N(y) \le (r_N / k) R_N^k$ for \emph{every} integer $k \ge 1$. For any $\varepsilon > 0$, Markov's inequality yields $\nu_N(((1 + \varepsilon) R_N, \infty)) \le (r_N / k) (1 + \varepsilon)^{-k} \to 0$ as $k \to \infty$, so $\nu_N(((1 + \varepsilon) R_N, \infty)) = 0$ for all $\varepsilon > 0$ and hence $\nu_N((R_N, \infty)) = 0$. By Corollary~\ref{cor:2.6} (since $\tau$ is faithful), $\|Y_N\| \le R_N$, which gives
+
+\begin{equation}\label{eq:81}
+\limsup_{N \to \infty} \frac{\|Y_N\|}{v N} \le \lim_{N \to \infty} \frac{R_N}{v N} = e.
+\end{equation}
+
+In particular, there exists $N_1 \ge 1$ such that $\nu_N([0, 3 v N]) = 1$ for all $N \ge N_1$ (since $e < 3$). Define the tilted Borel probability measures $\sigma_N$ on $[0, 3]$ ($N \ge N_1$) by $\int g\,d\sigma_N = \int y g(y / (v N))\,d\nu_N(y) = \mathrm{Re}\,\tau(Y_N g(Y_N / (v N)))$ (unit mass follows from $\int y\,d\nu_N(y) = 1$). For every integer $q \ge 0$, Theorem~\ref{thm:1.3}(1) at $s = q + 1$ together with \eqref{eq:79} gives
+
+\begin{equation}\label{eq:82}
+\int_{[0, 3]} x^q\,d\sigma_N(x) = (v N)^{-q}\,\tau\bigl(Y_N^{q + 1}\bigr) \longrightarrow \frac{(q + 1)^q}{(q + 1)!} = \int_0^e x^q \cdot x \rho_\infty(x)\,dx \qquad (N \to \infty).
+\end{equation}
+
+By linearity, $\int P\,d\sigma_N \to \int_0^e P(x) x \rho_\infty(x)\,dx$ for every real polynomial $P$; because both $\sigma_N$ ($N \ge N_1$) and $\sigma_\infty$ are probability measures supported on the fixed compact interval $[0, 3]$, Weierstrass uniform polynomial approximation on $[0, 3]$ yields $\int g\,d\sigma_N \to \int_0^e g(x) x \rho_\infty(x)\,dx$ for every continuous $g : \mathbb{R} \to \mathbb{R}$.
+
+This immediately completes \emph{both} the general-$s$ Mellin identity \eqref{eq:25} and the remaining statements of Theorem~\ref{thm:1.5}(2):
+
+\begin{enumerate}
+\item \emph{Mellin transform \eqref{eq:25} for every real $s > 0$:} Apply Theorem~\ref{thm:2.3} to the constant sequence $\mu_i = \mu_* = (1 / 2)(\delta_{1/2} + \delta_{3/2})$ (which is non-Dirac, supported on $[1 / 2, 3 / 2]$, with $m = 1$ and $v = 1 / 4$) to obtain a faithful realization $(M_*, \tau_*, (X_i))$ and associated tilted probability measures $\sigma_N$ supported on $[0, 3]$ ($N \ge N_1$) converging weakly to $\sigma_\infty$. Note that $\int_{[0, 3]} x^{s - 1}\,d\sigma_N(x) = (v N)^{1 - s} \tau_*(Y_N^s) \to s^{s - 1} / \Gamma(s + 1)$ by Theorem~\ref{thm:1.3}(1). If $s \ge 1$, the function $g_s(x) = (\max(0, x))^{s - 1}$ is continuous on $\mathbb{R}$, so tilted weak convergence directly gives $\int_0^e x^s \rho_\infty(x)\,dx = \int_0^e x^{s - 1}\,d\sigma_\infty(x) = \lim_{N \to \infty} \int x^{s - 1}\,d\sigma_N(x) = s^{s - 1} / \Gamma(s + 1)$. If $0 < s < 1$, for each $\eta \in (0, 1)$ define the continuous cutoff $g_{s, \eta}(x) = (\max(\eta, x))^{s - 1}$ on $\mathbb{R}$, which agrees with $x^{s - 1}$ for $x \ge \eta$ and satisfies $0 \le g_{s, \eta}(x) \le x^{s - 1}$ on $(0, \infty)$. For $0 < x < \eta$, $x^{s - 1} \le \eta^{s / 2} x^{s / 2 - 1}$, so Theorem~\ref{thm:1.3}(1) at exponent $s / 2 \in (0, 1 / 2)$ yields the uniform small-$x$ tail bound
+
+\begin{equation}\label{eq:83}
+0 \le \int_{(0, 3]} \bigl(x^{s - 1} - g_{s, \eta}(x)\bigr)\,d\sigma_N(x) \le \eta^{s / 2} \int_{(0, 3]} x^{s / 2 - 1}\,d\sigma_N(x) = \eta^{s / 2}\,(v N)^{1 - s / 2}\,\tau_*\bigl(Y_N^{s / 2}\bigr) \le K_s\,\eta^{s / 2}
+\end{equation}
+
+for all $N \ge N_1$, while simultaneously $0 \le \int_0^e (x^{s - 1} - g_{s, \eta}(x))\,d\sigma_\infty(x) \le \eta^{s - 1} \int_0^\eta d\sigma_\infty(x) \le \eta^s$ (since $x \rho_\infty(x) \le 1$). Passing first to $N \to \infty$ at fixed $\eta$ and then sending $\eta \to 0^+$ proves $\int_0^e x^s \rho_\infty(x)\,dx = s^{s - 1} / \Gamma(s + 1)$ for all $s > 0$.
+
+\item \emph{Untilted vague convergence:} Given continuous $\varphi : \mathbb{R} \to \mathbb{R}$ vanishing on $(-\infty, \delta]$ ($\delta > 0$), the function $g(x) = \varphi(x) / x$ for $x > \delta / 2$ and $g(x) = 0$ for $x \le \delta / 2$ is continuous on $\mathbb{R}$ (since $\varphi = 0$ on $(\delta / 2, \delta]$) and satisfies $y g(y / (v N)) = v N \varphi(y / (v N))$ for all $y \in \mathbb{R}$ and $g(x) x \rho_\infty(x) = \varphi(x) \rho_\infty(x)$ for all $x \in (0, e)$, reducing the claim immediately to tilted weak convergence.
+
+\item \emph{Lower spectral edge and logarithmic operator contrast:} For any $r \in (0, e)$, setting $g_r(x) = \max(0, x - r)$ yields $\int g_r\,d\sigma_N \to \int_r^e (x - r) x \rho_\infty(x)\,dx > 0$ because $\rho_\infty > 0$ on $(r, e)$. Thus for all large $N$ we have $\int_{(r v N, \infty)} y (y / (v N) - r)\,d\nu_N(y) > 0$, forcing $\nu_N((r v N, \infty)) > 0$ and therefore $\|Y_N\| > r v N$ by Corollary~\ref{cor:2.6}. Thus $\liminf_{N \to \infty} \|Y_N\| / (v N) \ge r$ for all $r \in (0, e)$; combined with \eqref{eq:81}, this gives $\|Y_N\| / (v N) \to e$, and applying the same result to $(X_i^{-1})$ gives $\|Y_N'\| / (v' N) \to e$. Finally, by the $C^*$-identity $\|A_N\|^2 = \|A_N^* A_N\| = m^N \|Y_N\|$ and $\|A_N^{-1}\|^2 = (m')^N \|Y_N'\|$,
+
+\begin{equation}\label{eq:84}
+\begin{aligned}
+\mathrm{OLC}(A_N) &= \frac{1}{4} \ln\bigl(m^N (m')^N \|Y_N\|\,\|Y_N'\|\bigr) \\
+&= N C_2(X_0) + \frac{1}{2} \ln N + \frac{1}{4} \ln(v v') + \frac{1}{4} \ln\Bigl(\frac{\|Y_N\|}{v N} \cdot \frac{\|Y_N'\|}{v' N}\Bigr),
+\end{aligned}
+\end{equation}
+
+and the last term converges to $(1 / 4) \ln(e^2) = 1 / 2$, proving \eqref{eq:27}.
+\end{enumerate}
+\end{proof}
+
+\section{Numerical Verification and Formal Verification}
+
+\subsection{Quantitative Verification of Second-Order and Non-Identical Laws}
+
+In Section 5.8 of~\cite{NN26} (p. 59), Andrej Novikov and Irina Nikolaeva numerically tested Conjecture 5.5.4 at $N = 1024$ for $X = U D$ with $U$ Haar unitary $*$-free from $D \sim \mathrm{Unif}[1, 3]$, comparing $c_N(s) = \ln \tau(Y_N^s) - (s - 1) \ln N$ with the leading term $c_0(s) = (s - 1) \ln(v s) - \ln \Gamma(s + 1)$ at $s = (0.25, 0.50, 0.75, 1.50)$ and finding $(+2.063, +1.0855, +0.4657, -0.7012)$ against $(+2.070, +1.088, +0.467, -0.703)$. For this measure, $u_{\mu_1}(t) = 1 - (r / 2) (\arctan(3 / r) - \arctan(1 / r))$ with $r = \sqrt{13 t / 3}$, and Proposition~\ref{pro:4.1}(2) gives the exact parameters $m = 13 / 3$, $v = 244 / 845$, $\gamma_2(\mu) = 362008 / 4998175$, $m' = 1 / 3$, $v' = 4 / 9$, $\gamma_2(\mu^{-1}) = -8 / 135$, and $C_2(X_0) = (1 / 4) \ln(13 / 9) \approx 0.091931$. Table~\ref{tab:unif-mom} compares the two-term expansion $c_0(s) + c_1(s; \mu) / 1024$ from Theorem~\ref{thm:1.3}(1) against exact quadrature of the Hadamard finite-part integral \eqref{eq:13} and exact Lagrange moments across $(0, 1)$, $(1, 2)$, $(2, 3)$, and $\{2, 3\}$: the $c_1(s; \mu) / 1024$ term accounts for more than $99.3\%$ of the finite-$N$ discrepancy in every entry of~\cite{NN26} (Section 5.8), matching all four reported numbers to every printed digit.
+
+Table~\ref{tab:unif-cp} records the resulting Schatten $p$-contrast slope $1 / 2 - 1 / p$, leading constant $\kappa_p$, and $1 / N$ subleading coefficient $\beta_p(\mu)$ from Theorem~\ref{thm:1.3}(2) for the same uniform benchmark (note that $\kappa_p$ decreases from $+\infty$ as $p \to 0^+$ through $\kappa_2 = 0$ to a negative minimum near $p \approx 5.6$ before increasing back to the logarithmic-contrast constant $\kappa_\infty = 1 / 2 + (1 / 4) \ln(v v') \approx -0.013275$ of Theorem~\ref{thm:1.5}(2)).
+
+Table~\ref{tab:nonid} illustrates the sharp $O(1)$ bounded-defect regime versus the sublinear divergent-variance regime of Theorem~\ref{thm:1.4} on the explicit non-identical two-point family $\mu_i = (1 / 2)(\delta_{1 - \varepsilon_i} + \delta_{1 + \varepsilon_i})$ ($\varepsilon_i = \sqrt{v_i} \le 1 / 2$, supported uniformly in $[1 / 2, 3 / 2]$, with algebraic $S$-kernel $h_{\mu_i}(u) = (1 - 2 u + \sqrt{1 - 4 v_i u (1 - u)}) / 2$ and self-dual normalized reciprocal law $D_{1/m_i'}(\mu_i^{-1}) = \mu_i$, so $v_i' = v_i$). In the summable case $v_i = (4 (i + 1)^2)^{-1}$ ($V_\infty = \pi^2 / 24 \approx 0.4112$), the defect $\Delta_{p, N} = C_p(A_N) - \sum_{i < N} C_2(X_i)$ stabilizes to a finite limit for both $p = 1$ and $p = 3$; in the sublinear case $v_i = (4 \sqrt{i + 1})^{-1}$ ($V_N \sim \sqrt{N} / 2$), $\Delta_{p, N} - \kappa_p(V_N, V_N)$ decays at the exact $O(V_N^{-1}) = O(N^{-1/2})$ rate of \eqref{eq:23}, halving whenever $N$ quadruples.
+
+\subsection{Formal Verification Summary}
+
+All definitions and theorems of Sections~1--4 have been machine-checked in the self-contained
+module \leandecl{Arxiv261121667.lean} without unproved hypotheses beyond the three standard
+foundational axioms of propositional extensionality, quotient soundness, and classical choice.
+Every exported definition is formulated directly without tactic blocks and encodes the exact
+operator-algebraic and free-probabilistic objects studied above: tracial states and Voiculescu
+freeness on general unital complex $C^*$-algebras, spectral distributions and cumulant invariants
+of compactly supported positive probability laws, operator products together with the Schatten and
+logarithmic contrasts, the real-line Voiculescu $S$-transform and its holomorphic regularized
+kernel, and the parametric Lambert-$W$ scaling density. Unconditional non-vacuity of the
+operator-algebraic hypotheses across arbitrary sequences of compactly supported probability
+measures on $(0, \infty)$ is verified via the reduced free product construction of
+Theorem~\ref{thm:2.3}. Table~\ref{tab:lean} indexes ten principal exported definitions and all
+twenty-one exported theorems in strictly ascending line order.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact versus second-order asymptotic constants
+$c_{1024}(s) = \ln \tau(Y_{1024}^s) - (s - 1) \ln 1024$ for the uniform benchmark
+$D \sim \mathrm{Unif}[1, 3]$ ($N = 1024$, $v = 244 / 845$, $\gamma_2 = 362008 / 4998175$).}
+\label{tab:unif-mom}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & $c_0(s)$ & $c_1(s; \mu)$ & $c_0(s) + c_1 / 1024$ & Exact $c_{1024}(s)$ &
+$1024^2 \cdot R_{1024}(s)$ \\
+\midrule
+$0.25$ & $+2.069619$ & $-7.157703$ & $+2.062629$ & $+2.062676$ & $+49.3$ \\
+$0.50$ & $+1.088440$ & $-3.034519$ & $+1.085477$ & $+1.085485$ & $+8.7$ \\
+$0.75$ & $+0.466864$ & $-1.227713$ & $+0.465665$ & $+0.465667$ & $+2.4$ \\
+$1.50$ & $-0.703035$ & $+1.876331$ & $-0.701202$ & $-0.701205$ & $-3.1$ \\
+$2.00$ & $-1.242168$ & $+3.463115$ & $-1.238786$ & $-1.238792$ & $-6.0$ \\
+$2.50$ & $-1.689790$ & $+4.934080$ & $-1.684972$ & $-1.684980$ & $-9.0$ \\
+$3.00$ & $-2.078872$ & $+6.347135$ & $-2.072673$ & $-2.072685$ & $-12.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Schatten $p$-contrast asymptotic coefficients for $X = U D$ with
+$D \sim \mathrm{Unif}[1, 3]$ ($v = 244 / 845$, $v' = 4 / 9$, $\gamma_2 = 362008 / 4998175$,
+$\gamma_2' = -8 / 135$).}
+\label{tab:unif-cp}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $1 / 2 - 1 / p$ & $\kappa_p$ & $\beta_p(\mu)$ & $\kappa_p + \beta_p(\mu) / 1024$ \\
+\midrule
+$0.5$ & $-1.500000$ & $+3.815809$ & $-7.270203$ & $+3.808709$ \\
+$1.0$ & $-0.500000$ & $+0.980630$ & $-1.854760$ & $+0.978819$ \\
+$1.5$ & $-0.166667$ & $+0.275306$ & $-0.555071$ & $+0.274764$ \\
+$2.0$ & $+0.000000$ & $+0.000000$ & $+0.000000$ & $+0.000000$ \\
+$3.0$ & $+0.166667$ & $-0.198408$ & $+0.491888$ & $-0.197928$ \\
+$4.0$ & $+0.250000$ & $-0.256637$ & $+0.714139$ & $-0.255940$ \\
+$6.0$ & $+0.333333$ & $-0.274606$ & $+0.920595$ & $-0.273707$ \\
+$\infty$ & $+0.500000$ & $-0.013275$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Non-identically distributed two-point products on $[1 / 2, 3 / 2]$ in the summable regime
+$v_i = (4 (i + 1)^2)^{-1}$ and the sublinear regime $v_i = (4 \sqrt{i + 1})^{-1}$, with
+$\kappa_p^*(V_N) = \kappa_p(V_N, V_N)$.}
+\label{tab:nonid}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Regime & $N$ & $V_N$ & $\sum_{i < N} C_2(X_i)$ & $\Delta_{1, N}$ &
+$\Delta_{1, N} - \kappa_1^*(V_N)$ & $\Delta_{3, N}$ & $\Delta_{3, N} - \kappa_3^*(V_N)$ \\
+\midrule
+Summable & $16$ & $0.3961$ & $0.1091$ & $-0.052385$ & --- & $+0.045447$ & --- \\
+Summable & $64$ & $0.4074$ & $0.1119$ & $-0.053717$ & --- & $+0.046557$ & --- \\
+Summable & $256$ & $0.4103$ & $0.1127$ & $-0.054060$ & --- & $+0.046842$ & --- \\
+Summable & $1024$ & $0.4110$ & $0.1128$ & $-0.054146$ & --- & $+0.046913$ & --- \\
+Sublinear & $16$ & $1.6660$ & $0.4461$ & $-0.197745$ & $-0.409888$ & $+0.142436$ & $+0.084682$ \\
+Sublinear & $64$ & $3.6505$ & $0.9532$ & $-0.377071$ & $-0.196993$ & $+0.231254$ & $+0.042759$ \\
+Sublinear & $256$ & $7.6427$ & $1.9622$ & $-0.634603$ & $-0.085082$ & $+0.332929$ & $+0.021287$ \\
+Sublinear & $1024$ & $15.6388$ & $3.9722$ & $-0.945015$ & $-0.037493$ & $+0.441547$ & $+0.010571$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Principal exported definitions and all twenty-one exported theorems in
+\leandecl{Arxiv261121667.lean}.}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Declaration & Mathematical role & Line \\
+\midrule
+\leandecl{IsTracialState} & Tracial state on a unital complex $C^*$-algebra & 26 \\
+\leandecl{IsStarFreeSeq} & Voiculescu $*$-freeness of a sequence in $(M, \tau)$ & 51 \\
+\leandecl{HasSpectralLaw} & Functional-calculus spectral distribution & 74 \\
+\leandecl{secondSCoeff} & Second log-$S$ coefficient $\gamma_2(\mu)$,~\eqref{eq:11} & 97 \\
+\leandecl{momentSubleading} & Moment subleading term $c_1(s; \mu)$,~\eqref{eq:12} & 103 \\
+\leandecl{schattenContrast} & Schatten $p$-contrast $C_p(A)$,~\eqref{eq:2} & 151 \\
+\leandecl{freeContrastConst} & Free contrast constant $\kappa_p$,~\eqref{eq:9} & 163 \\
+\leandecl{realSTransform} & Real Voiculescu $S$-transform on $(-1, 0)$,~\eqref{eq:30} & 184 \\
+\leandecl{sKernel} & Regularized $S$-transform kernel $h_\mu(u)$ & 189 \\
+\leandecl{lambertDensity} & Lambert-$W$ density $\rho_\infty(x)$,~\eqref{eq:24} & 216 \\
+\leandecl{tracialState\_continuous\_and\_spectralLaw} & Continuity of $\tau$, $|X^{-1}|^2$, $C_2$ (Prop.~\ref{pro:2.1}) & 385 \\
+\leandecl{schattenContrast\_two\_additive} & Exact additivity of $C_2$ (Prop.~\ref{pro:2.2}) & 623 \\
+\leandecl{starFreeSeq\_exists\_for\_measures} & Reduced free product realization (Thm.~\ref{thm:2.3}) & 1370 \\
+\leandecl{negPsi\_strictAnti\_bijOn\_and\_duality} & Inversion, duality~\eqref{eq:31}, germ (Prop.~\ref{pro:2.4}) & 1851 \\
+\leandecl{haagerup\_resolvent\_factorization\_and\_sTransform\_mul} & Haagerup identity and $S$-product (Thm.~\ref{thm:2.5}) & 2692 \\
+\leandecl{starFreeProd\_spectralLaw\_and\_sTransform} & Product laws~\eqref{eq:37} and norm edges (Cor.~\ref{cor:2.6}) & 2840 \\
+\leandecl{log\_realSTransform\_covariance\_and\_holomorphic} & Covariance~\eqref{eq:15} and jet~\eqref{eq:16} (Thm.~\ref{thm:1.2}) & 3095 \\
+\leandecl{fractionalMoment\_sub\_one\_sTransform} & Sub-unit moment identity~\eqref{eq:10} (Thm.~\ref{thm:1.1}) & 3620 \\
+\leandecl{fractionalMoment\_hadamard\_sTransform} & All-order Hadamard formula~\eqref{eq:13} (Thm.~\ref{thm:1.1}) & 3829 \\
+\leandecl{integerMoment\_lagrange\_and\_cauchy\_bound} & Lagrange moments~\eqref{eq:14} and bound (Thm.~\ref{thm:1.1}) & 4154 \\
+\leandecl{hadamard\_exp\_gamma\_and\_raney} & Hadamard Gamma~\eqref{eq:57} and Raney (Prop.~\ref{pro:3.1}) & 4383 \\
+\leandecl{freeMultPow\_moment\_second\_order} & Second-order moments~\eqref{eq:17} (Thm.~\ref{thm:1.3}) & 5112 \\
+\leandecl{schattenContrast\_free\_second\_order} & Second-order $C_p$ expansion~\eqref{eq:18} (Thm.~\ref{thm:1.3}) & 5160 \\
+\leandecl{novikov\_nikolaeva\_conjecture\_5\_5\_4} & Conjecture 5.5.4 and Problem 5.9(1) (Thm.~\ref{thm:1.3}) & 5230 \\
+\leandecl{freeContrastConst\_special\_and\_limits} & $\kappa_p$ limits and $\mathrm{Unif}[1, 3]$ data (Prop.~\ref{pro:4.1}) & 5401 \\
+\leandecl{nonIdentical\_moment\_variance\_law} & Non-identical moment law~\eqref{eq:20} (Thm.~\ref{thm:1.4}) & 6184 \\
+\leandecl{open\_problem\_5\_9\_2\_nonIdentical\_contrast} & Open Problem 5.9(2),~\eqref{eq:21}--\eqref{eq:22} (Thm.~\ref{thm:1.4}) & 6206 \\
+\leandecl{nonIdentical\_bounded\_defect\_iff\_summable} & Four-way summability dichotomy (Thm.~\ref{thm:1.4}) & 6271 \\
+\leandecl{nonIdentical\_divergent\_variance\_asymptotics} & Divergent-$V_N$ law~\eqref{eq:23} (Thm.~\ref{thm:1.4}) & 6364 \\
+\leandecl{lambertDensity\_properties\_and\_mellin} & Edges and Mellin identity~\eqref{eq:25} (Thm.~\ref{thm:1.5}) & 7275 \\
+\leandecl{freeMultPow\_vague\_convergence\_and\_spectral\_edge} & Vague, edge~\eqref{eq:26}, $\mathrm{OLC}$~\eqref{eq:27} (Thm.~\ref{thm:1.5}) & 7303 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{ANN24}
+S.~A. Abed, I.~A. Nikolaeva, and A.~A. Novikov, \emph{Generalisation of Michelson contrast for
+operators and its properties}, Lobachevskii J. Math. \textbf{45} (2024), no.~8, 3835--3848,
+\url{https://doi.org/10.1134/S1995080224603400}
+
+\bibitem{AV12}
+O.~Arizmendi and C.~Vargas, \emph{Products of free random variables and $k$-divisible non-crossing
+partitions}, Electron. Commun. Probab. \textbf{17} (2012), Paper No.~11, 1--13,
+\url{https://doi.org/10.1214/ECP.v17-1773}
+
+\bibitem{Avi82}
+D.~Avitzour, \emph{Free products of $C^*$-algebras}, Trans. Amer. Math. Soc. \textbf{271} (1982),
+no.~2, 423--435, \url{https://doi.org/10.1090/S0002-9947-1982-0654842-1}
+
+\bibitem{BP99}
+H.~Bercovici and V.~Pata (with an appendix by P.~Biane), \emph{Stable laws and domains of
+attraction in free probability theory}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 1023--1060,
+\url{https://doi.org/10.2307/121080}
+
+\bibitem{BV93}
+H.~Bercovici and D.~Voiculescu, \emph{Free convolution of measures with unbounded support},
+Indiana Univ. Math. J. \textbf{42} (1993), no.~3, 733--773,
+\url{https://doi.org/10.1512/iumj.1993.42.42033}
+
+\bibitem{BW08}
+H.~Bercovici and J.-C. Wang, \emph{Limit theorems for free multiplicative convolutions}, Trans.
+Amer. Math. Soc. \textbf{360} (2008), no.~11, 6089--6102,
+\url{https://doi.org/10.1090/S0002-9947-08-04507-8}
+
+\bibitem{DZ19}
+X.~Deng and P.~Zhong, \emph{Continuity and growth of free multiplicative convolution semigroups},
+Electron. Commun. Probab. \textbf{24} (2019), Paper No.~4, 1--11,
+\url{https://doi.org/10.1214/18-ECP202}
+
+\bibitem{DH04}
+K.~Dykema and U.~Haagerup, \emph{DT-operators and decomposability of Voiculescu's circular
+operator}, Amer. J. Math. \textbf{126} (2004), no.~1, 121--189,
+\url{https://doi.org/10.1353/ajm.2004.0004}
+
+\bibitem{Haa97}
+U.~Haagerup, \emph{On Voiculescu's $R$- and $S$-transforms for free noncommuting random
+variables}, in \emph{Free Probability Theory} (Waterloo, ON, 1995), Fields Inst. Commun., vol.~12,
+Amer. Math. Soc., Providence, RI, 1997, pp.~127--148, \url{https://doi.org/10.1090/fic/012/06}
+
+\bibitem{HM13}
+U.~Haagerup and S.~M\"oller, \emph{The law of large numbers for the free multiplicative
+convolution}, in \emph{Operator Algebra and Dynamics}, Springer Proc. Math. Stat., vol.~58,
+Springer, Heidelberg, 2013, pp.~157--186, \url{https://doi.org/10.1007/978-3-642-39459-1_8}
+
+\bibitem{Kar07}
+V.~Kargin, \emph{The norm of products of free random variables}, Probab. Theory Related Fields
+\textbf{139} (2007), no.~3--4, 397--413, \url{https://doi.org/10.1007/s00440-006-0046-x}
+
+\bibitem{Kar08a}
+V.~Kargin, \emph{Lyapunov exponents of free operators}, J. Funct. Anal. \textbf{255} (2008),
+no.~8, 1874--1888, \url{https://doi.org/10.1016/j.jfa.2008.08.011}
+
+\bibitem{Kar08b}
+V.~Kargin, \emph{On asymptotic growth of the support of free multiplicative convolutions},
+Electron. Commun. Probab. \textbf{13} (2008), 415--421, \url{https://doi.org/10.1214/ECP.v13-1396}
+
+\bibitem{NS06}
+A.~Nica and R.~Speicher, \emph{Lectures on the Combinatorics of Free Probability}, London Math.
+Soc. Lecture Note Ser., vol.~335, Cambridge Univ. Press, Cambridge, 2006,
+\url{https://doi.org/10.1017/CBO9780511735127}
+
+\bibitem{NN26}
+Andrej Novikov and Irina Nikolaeva, \emph{Michelson and Logarithmic Operator Contrasts: Spectral
+Geometry, Tracial Extensions, and Random Products}, arXiv preprint arXiv:2611.21667, 2026,
+\url{https://arxiv.org/abs/2611.21667}
+
+\bibitem{PMZ13}
+K.~A. Penson, W.~M\l otkowski, and K.~\.Zyczkowski, \emph{Densities of the Raney distributions},
+Doc. Math. \textbf{18} (2013), 1573--1596, \url{https://doi.org/10.4171/dm/437}
+
+\bibitem{SY13}
+N.~Sakuma and H.~Yoshida, \emph{New limit theorems related to free multiplicative convolution},
+Studia Math. \textbf{214} (2013), no.~3, 251--264, \url{https://doi.org/10.4064/sm214-3-4}
+
+\bibitem{VDN92}
+D.~V. Voiculescu, K.~J. Dykema, and A.~Nica, \emph{Free Random Variables}, CRM Monogr. Ser.,
+vol.~1, Amer. Math. Soc., Providence, RI, 1992, \url{https://doi.org/10.1090/crmm/001}
+
+\end{thebibliography}
+
+\end{document}
